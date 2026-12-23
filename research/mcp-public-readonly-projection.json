@@ -1,0 +1,33 @@
+{
+  "status": "PASS_LOCAL_READ_ONLY_PUBLIC_PROJECTION",
+  "date": "2026-12-24",
+  "base": "c69a450058e051d79c810e3609d00f3f81953ed0",
+  "dependency_lock": "5ff1b73a86d0c6e4507c47c51f6548d3c1f86580",
+  "data_pin": {
+    "public_record_commit": "7fd5d3cfd6dace5f3159f2f882d7f613121f7ca1",
+    "name": "tunnel-pilot-public.md",
+    "sha256": "e64d4240b1eb0abc0b8db22b378c4b2997b30e80b874529e03fbba562f2458f8",
+    "bytes": 3077
+  },
+  "observed": {
+    "sdk": "1.30.0",
+    "protocol": "2025-11-25",
+    "tool_names": [
+      "list_artifacts",
+      "read_artifact"
+    ],
+    "body_exact": true,
+    "denials": 5,
+    "db_digest_and_mtime_unchanged": true
+  },
+  "scope": "A separate stdio read-only projection over the verified local SQLite DB, using mode=ro&immutable=1, fixed public name and digest. No mutation tool advertised or accepted. No remote server or actual tunnel call. No OS identity, authentication or general file access claim. Host source/tool refresh behavior not yet verified.",
+  "sources": {
+    "tools_refresh": "https://developers.openai.com/plugins/deploy/connect-chatgpt",
+    "tunnel": "https://developers.openai.com/api/docs/guides/secure-mcp-tunnels"
+  },
+  "next": "Independent security review before remote test. Proposed single temporary read-only public artifact pilot via existing private tunnel only; no private data, credential propagation, command or file write tool, no public domain, no ongoing fees, no additional permissions. ChatGPT client refresh may require owner UI; verify rather than assuming dynamic visibility.",
+  "files": {
+    "server_readonly.py": "\"\"\"Static public artifact export. Local prototype; no remote authorization implied.\"\"\"\nimport hashlib\nimport sqlite3\nfrom pathlib import Path\nfrom typing import Literal\nfrom mcp.server.fastmcp import FastMCP\nfrom mcp.types import ToolAnnotations\n\nNAME = \"tunnel-pilot-public.md\"\nDIGEST = \"e64d4240b1eb0abc0b8db22b378c4b2997b30e80b874529e03fbba562f2458f8\"\nDB = Path(__file__).resolve().parent / \"artifacts.sqlite3\"\napp = FastMCP(\"northstar-public-artifact-reader\")\nREAD = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)\n\ndef fixed_artifact():\n    if DB.is_symlink() or not DB.is_file():\n        raise ValueError(\"fixed public artifact unavailable\")\n    with sqlite3.connect(DB.as_uri() + \"?mode=ro&immutable=1\", uri=True) as c:\n        row = c.execute(\"SELECT digest,payload FROM artifacts WHERE name=?\", (NAME,)).fetchone()\n    if row is None or row[0] != DIGEST or hashlib.sha256(row[1]).hexdigest() != DIGEST:\n        raise ValueError(\"fixed public artifact unavailable\")\n    return row[1]\n\n@app.tool(annotations=READ)\ndef list_artifacts() -> dict:\n    \"\"\"List the one approved public research receipt, without body.\"\"\"\n    return {\"items\":[{\"name\":NAME,\"sha256\":DIGEST,\"bytes\":len(fixed_artifact())}]}\n\n@app.tool(annotations=READ)\ndef read_artifact(name: Literal[\"tunnel-pilot-public.md\"], expected_sha256: Literal[\"e64d4240b1eb0abc0b8db22b378c4b2997b30e80b874529e03fbba562f2458f8\"]) -> dict:\n    \"\"\"Read only the single pinned public North Star research receipt.\"\"\"\n    if name != NAME or expected_sha256 != DIGEST:\n        raise ValueError(\"outside the approved scope\")\n    return {\"name\":NAME,\"sha256\":DIGEST,\"text\":fixed_artifact().decode(\"utf-8\")}\n\nif __name__ == \"__main__\":\n    app.run(transport=\"stdio\")\n",
+    "probe_readonly.py": "import asyncio, hashlib,json,sys\nfrom pathlib import Path\nfrom mcp import ClientSession,StdioServerParameters\nfrom mcp.client.stdio import stdio_client\nroot=Path(__file__).resolve().parent\ndb=root/\"artifacts.sqlite3\"\nbefore=(hashlib.sha256(db.read_bytes()).hexdigest(),db.stat().st_mtime_ns)\npayload=json.loads((root/\"public-input.json\").read_text())\ndigest=hashlib.sha256(payload.encode()).hexdigest()\nasync def main():\n async with stdio_client(StdioServerParameters(command=sys.executable,args=[str(root/\"server_readonly.py\")],cwd=str(root))) as (r,w):\n  async with ClientSession(r,w) as c:\n   init=await c.initialize()\n   tools=(await c.list_tools()).tools\n   assert {t.name for t in tools}=={\"list_artifacts\",\"read_artifact\"}\n   assert all(t.annotations.readOnlyHint for t in tools)\n   async def call(n,a,bad=False):\n    x=await c.call_tool(n,a)\n    assert bool(x.isError)==bad\n    if not bad:\n     return x.structuredContent or json.loads(x.content[0].text)\n   m=await call(\"list_artifacts\",{})\n   assert m[\"items\"]==[{\"name\":\"tunnel-pilot-public.md\",\"sha256\":digest,\"bytes\":len(payload.encode())}]\n   x=await call(\"read_artifact\",{\"name\":\"tunnel-pilot-public.md\",\"expected_sha256\":digest})\n   assert x[\"text\"]==payload\n   for n in (\"private.md\",\"../escape\",\"/etc/passwd\"):\n    await call(\"read_artifact\",{\"name\":n,\"expected_sha256\":digest},True)\n   await call(\"read_artifact\",{\"name\":\"tunnel-pilot-public.md\",\"expected_sha256\":\"0\"*64},True)\n   await call(\"create_artifact\",{\"name\":\"new.md\",\"text\":\"test\"},True)\n   assert before==(hashlib.sha256(db.read_bytes()).hexdigest(),db.stat().st_mtime_ns)\n   print(json.dumps({\"protocol\":init.protocolVersion,\"tools\":[t.name for t in tools],\"bytes\":len(payload.encode()),\"exact\":True,\"denials\":5,\"db_unchanged\":True}))\nasyncio.run(main())\n"
+  }
+}
