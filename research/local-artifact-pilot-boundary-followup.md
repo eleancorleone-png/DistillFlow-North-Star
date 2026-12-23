@@ -1,0 +1,8 @@
+# Local artifact pilot: boundary follow-up
+2026-12-24 (UTC+08). Base source frozen at c69a450058e051d79c810e3609d00f3f81953ed0. No server change.
+
+In a disposable local private directory, copied the existing test database and server. Changed the archived payload in the copy to a synthetic tamper string while preserving recorded digest. An actual fresh stdio MCP call to read the pinned artifact returned isError=true without the tamper payload. Then populated the copy with 63 synthetic rows (64 total), called create_artifact once with an additional valid name and text, observed isError=true and independent SQLite count still 64. Exit 0; temporary directory removed; original store unchanged.
+
+Scope: synthetic adversarial local checks, not a comprehensive security audit. SQLite file and parent OS ownership are part of the trust boundary; direct filesystem access can modify both digest and content. Logical names do not become filesystem paths. No general file, shell, credential, or network interface. No hosted deployment or new privileges. Runtime warning from pydantic_settings incomplete lifespan forward reference observed; the two tool calls completed. Dependency versions should be locked and checked in a clean environment before any hosted use.
+
+Next: prefer a dedicated owner-private runtime, data volume and separate ordinary OS identity, with no personal/home credential mounts and no public listener. Official Tunnel has a finite 120-second request deadline; any future long compute should use separately authorized bounded asynchronous jobs, not arbitrary shell. Runtime pilot needs independent security review and account-owner authorization for any scope expansion or ongoing cost.
