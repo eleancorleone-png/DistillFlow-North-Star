@@ -48,4 +48,6 @@
 
 | NS-F17 | 实际由标准签名合成事件对固定 FR044 原件生成可核验结果索引，不仅认领。首次事务内强制退出71后独立进程确认零记录；重开原子提交1份行动和索引，同事件/异事件同结果不重复写；十项拒绝零读取/写入，冷评另五进程独立复跑通过。[固定冷审证据](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/17ab081fc32fe53b5f2636633f96c9ea4e6579f5/research/mcp-events-local-atomic-effect-cold-review-20261225.json) | CLOSED · 本地合成原子效果限定通过 | 不等于真实 native callback、平台新turn、外部 exactly-once、断电/提交后故障或并发；用户今晚原机可连接，等待 F10 保护凭据合成资格。当前无值得再扩的云端同类验证，不制造轮次。 |
 
+| NS-F18 | DF-FR 自然研发三席实际开工后，云端 executor transport disconnected；官方同一云环境重新连接成功，但工作根仅保留受保护系统目录、此前 ns-* 与 F17 本地目录均不再存在（主控及独立席实测）。 | ACTIVE · 环境中断与源码恢复 | 已固定的公开 GitHub 分块/证据/依赖锁仍可经连接器读取，正在按原件恢复；不假设依赖或未归档中间文件保留，不换同名设备、不重试无变化的失败路径。Owner希望真实DF-FR终态事件触发下一程序产物，仍仅本地接续候选，实际平台唤醒HOLD。 |
+
 最后同步：2026-12-25（UTC+08），只记录上述已知证据；研究席未报告完成的工作不得标为 CLOSED。
