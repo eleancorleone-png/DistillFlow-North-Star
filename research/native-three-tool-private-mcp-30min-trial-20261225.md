@@ -1,0 +1,14 @@
+# Native three-tool private MCP trial — 2026-12-25
+
+**PASS_SCOPED for actual remote calls; expiry/teardown still pending.** User explicitly approved a single 30-minute private experiment, not persistent service or expanded permissions. No paid model call, extra fee, real private data, API credential storage, shell, desktop, browser or unrestricted filesystem exposure.
+
+- Prepared fresh candidate with exactly three explicit methods. Local probe using synthetic key environment: fixed marker and public index read via existing backend, direct client callbacks unset (sampling/roots/elicitation), environment scrub gate passed, official runtime ZIP and extracted binary matched previously pinned SHA-256. Fresh write was unconsumed. Prior runtime unsigned and same-user malicious-process isolation not established.
+- Started through user-entered hidden runtime credential; locally observed one runtime with health/ready HTTP 200 at approximately 03:30 UTC+08. No second Railway sandbox poller.
+- User refreshed the native plugin catalog. Actual discovery surfaced only read_fixture, read_index_receipt, create_synthetic_receipt. The initial index call was rejected by platform catalog-change protection; one fresh read-only call then succeeded, not a backend job re-run.
+- Native read_fixture: exact expected fixed synthetic marker.
+- Native read_index_receipt: verified existing terminal WSL receipt, 35 public research files, 219388 bytes, fixed public commit 43bdd7fbd873a9744039e6d71daa4508eb6ecfda, SHA-256 737a0360d28456780285d4bd54200a52a1c8a6a4b5e6f7203d2fb61f55b8a00f.
+- Native create_synthetic_receipt: CREATED, 38 bytes, SHA-256 32947bdb7c4f25ecdd3e535b9deb6c91369fd1d67ffba1c45e7860674965b697. Second call EXISTS_NO_WRITE. Separate local official connection verified exact length/digest and original marker unchanged.
+- Windows Terminal Services API independently observed the dedicated account in state 4 (disconnected, still logged in). A subsequent native read_fixture succeeded with the exact expected marker. This establishes one read after switching/disconnecting the dedicated session, not after logoff or reboot.
+- Actual platform approval cards were still issued per native call, and the user refreshed the catalog manually. Real friction retained rather than representing this as fully autonomous or persistent.
+
+Next: verify automatic stop at the 30-minute deadline, exact process absence and no WSL fixed backend residue. Do not rerun the one-shot credential/launcher. If confirmed stopped, consider whether a separately authorized limited long-lived entry is beneficial; do not install automatic logon/startup or store real key by default. Prior fixed synthetic Windows Job Object test is not proof of guest teardown. Browser and desktop remain separate candidates. No independent security audit claimed.
