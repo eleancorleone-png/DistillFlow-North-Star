@@ -1,0 +1,53 @@
+{
+  "status": "PASS_LOCAL_SOURCE_CANDIDATE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "source": {
+    "repository": "https://github.com/standard-webhooks/standard-webhooks",
+    "commit": "0b7180a233eee5cc91dfaed6bef7d87379fe5ddc",
+    "declared_python_version": "1.4.2",
+    "release_verified": false,
+    "runtime_dependencies_symmetric": 0,
+    "python_license": "MIT",
+    "repository_license": "Apache-2.0",
+    "upstream_files": {
+      "libraries/python/standardwebhooks/webhooks.py": {
+        "git_blob": "76b29481f4bf996788cb4b1809d44b31e76b90d1",
+        "sha256": "966e7b54a517959b3648b9efef194397afe454ff39366d197b87895ebcb094e2"
+      },
+      "libraries/python/standardwebhooks/__init__.py": {
+        "git_blob": "dcba22c43fc8a34bbed1ba6624db61a0e7c1715d",
+        "sha256": "7326e3fe236d0c33c8b9b60deb677aad6aa5549f8f90062610825296bf63b444"
+      },
+      "libraries/python/pyproject.toml": {
+        "sha256": "49bd0663a272877fefdf7fe2eda4533f81f10c3e905fccfdc699bd4f192281e3"
+      },
+      "libraries/python/LICENSE": {
+        "sha256": "7fc0e108ffa3c85ff70f06077588445b16a564da88aa4f4905dc3b3636a75536"
+      },
+      "LICENSE": {
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    }
+  },
+  "sdk_version": "2.6.0",
+  "upstream_skill": "https://github.com/standard-webhooks/standard-webhooks/blob/0b7180a233eee5cc91dfaed6bef7d87379fe5ddc/skills/receiving-webhooks/SKILL.md",
+  "skill_caveat": "The timestamp window is not durable duplicate detection. Acknowledgment should follow durable intake.",
+  "evidence": {
+    "test_python.py": {
+      "sha256": "0ee66da0dd542bec64e964ca607af9b8befd9143f979c50853c11385106fa2d3",
+      "content": "\"\"\"Fixed upstream Standard Webhooks symmetric-signing interoperability pilot; no network.\"\"\"\nimport base64, json, hashlib, socket\nfrom datetime import datetime, timezone, timedelta\nfrom pathlib import Path\nfrom standardwebhooks import Webhook, WebhookVerificationError, __version__\n# Only the fixed test key; never consult environment secrets.\nDUMMY_SECRET = 'whsec_' + base64.b64encode(bytes([7])*32).decode()\nassert __version__ == '1.4.2'\nnetwork_attempts=0\ndef blocked(*args,**kwargs):\n    global network_attempts\n    network_attempts+=1\n    raise RuntimeError('NETWORK_FORBIDDEN')\nsocket.socket=blocked\nsigner=Webhook(DUMMY_SECRET)\ndef make(event_id, now, sig_id=None, header_id=None):\n    body=json.dumps({'name':'job.completed','eventId':event_id,'timestamp':'2026-12-25T07:00:00Z','data':{'task':'synthetic-only','message':'合成事件'}},separators=(',',':'),ensure_ascii=False)\n    signed_id=sig_id or event_id\n    return {'body':body,'headers':{'webhook-id':header_id or signed_id,'webhook-timestamp':str(int(now.timestamp())),'webhook-signature':signer.sign(signed_id, now,body),'X-MCP-Subscription-Id':'synthetic-subscription'}}\ndef check(label,e):\n    try:\n        parsed=signer.verify(e['body'].encode(),e['headers'])\n        # Protocol compatibility binding is application-level, not HMAC semantics.\n        result='ACCEPT' if parsed['eventId']==e['headers']['webhook-id'] else 'EVENT_ID_MISMATCH'\n        return {'label':label,'verification':'ACCEPT','binding':result}\n    except WebhookVerificationError as err:\n        return {'label':label,'verification':'REJECT','reason':str(err)}\nnow=datetime.now(timezone.utc)\ninitial=make('synthetic-event-A',now-timedelta(seconds=2))\nretry=make('synthetic-event-A',now)\nassert initial['body']==retry['body']\nassert initial['headers']['webhook-id']==retry['headers']['webhook-id']\nassert int(retry['headers']['webhook-timestamp'])>int(initial['headers']['webhook-timestamp'])\nassert initial['headers']['webhook-signature']!=retry['headers']['webhook-signature']\nbad_signature={**retry,'headers':{**retry['headers'],'webhook-signature':'v1,'+base64.b64encode(bytes(32)).decode()}}\nwrong_header_id={**retry,'headers':{**retry['headers'],'webhook-id':'wrong-id'}}\nvalid_wrong_binding=make('synthetic-event-A',now,'different-signed-id')\nstale=make('synthetic-event-A',now-timedelta(seconds=601))\ntampered={**retry,'body':retry['body'].replace('synthetic-only','tampered')}\ncases={'initial':initial,'retry_fresh_timestamp':retry,'bad_signature':bad_signature,'wrong_id_unsigned':wrong_header_id,'valid_signature_wrong_event_binding':valid_wrong_binding,'stale':stale,'tampered_body':tampered}\nobservations=[check(k,e) for k,e in cases.items()]\nassert [(a['verification'],a.get('binding')) for a in observations]==[('ACCEPT','ACCEPT'),('ACCEPT','ACCEPT'),('REJECT',None),('REJECT',None),('ACCEPT','EVENT_ID_MISMATCH'),('REJECT',None),('REJECT',None)]\nassert network_attempts==0\nPath('synthetic-envelopes.json').write_text(json.dumps(cases,ensure_ascii=False),encoding='utf8')\nprint(json.dumps({'status':'PASS_SOURCE_CANDIDATE_SYMMETRIC_ONLY','source_commit':'0b7180a233eee5cc91dfaed6bef7d87379fe5ddc','declared_version':__version__,'runtime_dependencies':0,'dummy_secret_only':True,'same_event_retry_body_same':True,'same_event_retry_id_same':True,'retry_timestamp_changes':True,'retry_signature_changes':True,'body_sha256':hashlib.sha256(retry['body'].encode()).hexdigest(),'observations':observations,'network_attempts':network_attempts,'native_plugin_calls':0,'actual_callbacks':0},indent=2,ensure_ascii=False))\n"
+    },
+    "test_sdk.mjs": {
+      "sha256": "07623e2404f05e976e47a4455398d7809005e884ccbaa58c5682e7f4e9ca6ba8",
+      "content": "import assert from 'node:assert/strict';\nimport {readFileSync} from 'node:fs';\nimport {pathToFileURL} from 'node:url';\nimport {resolve} from 'node:path';\nimport {createRequire} from 'node:module';\nconst require=createRequire(pathToFileURL(resolve(process.argv[2])));\nconst {verifyWebhookRequest}=await import(pathToFileURL(require.resolve('@modelcontextprotocol/client/ext/events')));\nconst version=JSON.parse(readFileSync(resolve(process.argv[2],'../node_modules/@modelcontextprotocol/client/package.json'),'utf8')).version;\nassert.equal(version,'2.6.0');\nconst dummySecret='whsec_'+Buffer.alloc(32,7).toString('base64');\nconst events=JSON.parse(readFileSync('synthetic-envelopes.json','utf8'));\nlet network_attempts=0;\nglobalThis.fetch=async()=>{++network_attempts;throw Error('NETWORK_FORBIDDEN');};\nconst out=[];\nfor(const [label, delivery] of Object.entries(events)){\n const verified=await verifyWebhookRequest(new Request('https://callback.invalid/events',{method:'POST',...delivery}),{forSubscription:id=>id==='synthetic-subscription'?[dummySecret]:undefined,pending:()=>[]});\n const r={label,kind:verified.kind};\n if(verified.kind==='event') r.binding=verified.event.eventId===verified.webhookId?'ACCEPT':'EVENT_ID_MISMATCH';\n else r.sdk_http=verified.response.status;\n out.push(r);\n}\nassert.deepEqual(out.map(x=>[x.kind,x.binding??x.sdk_http]),[['event','ACCEPT'],['event','ACCEPT'],['rejected',401],['rejected',401],['event','EVENT_ID_MISMATCH'],['rejected',400],['rejected',401]]);\nassert.equal(network_attempts,0);\nconsole.log(JSON.stringify({status:'PASS_PYTHON_SIGN_TO_SDK_VERIFY_LOCAL_ONLY',sdk_version:version,observations:out,network_attempts,actual_callbacks:0},null,2));\n"
+    },
+    "python-receipt.json": {
+      "sha256": "327dfeb7e0e53f6c4ac05dfae1ecb45e72131c2694260051f34be49be7fac040",
+      "content": "{\n  \"status\": \"PASS_SOURCE_CANDIDATE_SYMMETRIC_ONLY\",\n  \"source_commit\": \"0b7180a233eee5cc91dfaed6bef7d87379fe5ddc\",\n  \"declared_version\": \"1.4.2\",\n  \"runtime_dependencies\": 0,\n  \"dummy_secret_only\": true,\n  \"same_event_retry_body_same\": true,\n  \"same_event_retry_id_same\": true,\n  \"retry_timestamp_changes\": true,\n  \"retry_signature_changes\": true,\n  \"body_sha256\": \"2c58d5a2d3a6e23a027fb13e99c941432937baa63631e71b4cbed6f71ed7dc3a\",\n  \"observations\": [\n    {\n      \"label\": \"initial\",\n      \"verification\": \"ACCEPT\",\n      \"binding\": \"ACCEPT\"\n    },\n    {\n      \"label\": \"retry_fresh_timestamp\",\n      \"verification\": \"ACCEPT\",\n      \"binding\": \"ACCEPT\"\n    },\n    {\n      \"label\": \"bad_signature\",\n      \"verification\": \"REJECT\",\n      \"reason\": \"No matching signature found\"\n    },\n    {\n      \"label\": \"wrong_id_unsigned\",\n      \"verification\": \"REJECT\",\n      \"reason\": \"No matching signature found\"\n    },\n    {\n      \"label\": \"valid_signature_wrong_event_binding\",\n      \"verification\": \"ACCEPT\",\n      \"binding\": \"EVENT_ID_MISMATCH\"\n    },\n    {\n      \"label\": \"stale\",\n      \"verification\": \"REJECT\",\n      \"reason\": \"Message timestamp too old\"\n    },\n    {\n      \"label\": \"tampered_body\",\n      \"verification\": \"REJECT\",\n      \"reason\": \"No matching signature found\"\n    }\n  ],\n  \"network_attempts\": 0,\n  \"native_plugin_calls\": 0,\n  \"actual_callbacks\": 0\n}\n"
+    },
+    "sdk-receipt.json": {
+      "sha256": "f4d4717085f47fb02716c04949bb50bb1a351c70eb60dc4fcfccad2eb744f94c",
+      "content": "{\n  \"status\": \"PASS_PYTHON_SIGN_TO_SDK_VERIFY_LOCAL_ONLY\",\n  \"sdk_version\": \"2.6.0\",\n  \"observations\": [\n    {\n      \"label\": \"initial\",\n      \"kind\": \"event\",\n      \"binding\": \"ACCEPT\"\n    },\n    {\n      \"label\": \"retry_fresh_timestamp\",\n      \"kind\": \"event\",\n      \"binding\": \"ACCEPT\"\n    },\n    {\n      \"label\": \"bad_signature\",\n      \"kind\": \"rejected\",\n      \"sdk_http\": 401\n    },\n    {\n      \"label\": \"wrong_id_unsigned\",\n      \"kind\": \"rejected\",\n      \"sdk_http\": 401\n    },\n    {\n      \"label\": \"valid_signature_wrong_event_binding\",\n      \"kind\": \"event\",\n      \"binding\": \"EVENT_ID_MISMATCH\"\n    },\n    {\n      \"label\": \"stale\",\n      \"kind\": \"rejected\",\n      \"sdk_http\": 400\n    },\n    {\n      \"label\": \"tampered_body\",\n      \"kind\": \"rejected\",\n      \"sdk_http\": 401\n    }\n  ],\n  \"network_attempts\": 0,\n  \"actual_callbacks\": 0\n}\n"
+    }
+  },
+  "scope": "Synthetic test key only; no actual callbacks, no real credentials, no service deployment, no platform wake; application checks header identity in addition to cryptographic verification. Root independently verified listed local source and test hashes."
+}
