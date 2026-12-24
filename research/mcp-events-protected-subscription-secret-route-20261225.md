@@ -14,3 +14,5 @@
 专属原机尚离线；现有 Railway 项目只读核实两个环境均无服务，不自动部署。原机正常重连后优先在普通账户隔离测试区做全合成 Credential Manager/用户范围 DPAPI 资格试验：创建 → 独立新进程签名且不输出秘密 → 缺失引用/错误身份拒绝 → 过期及撤销 → 对候选自身的 SQLite、WAL、日志及输出做已知 dummy 匹配检查。仅回执状态及签名核验，不读取已有真实凭据。选择真实私有插件/短租期订阅前另行授权、安全复审、核对实际宿主。不要将内存试点、2xx、局部兼容或安全存储等同于原生自动唤醒。
 
 本记录是独立公开文档调查及有限本地工具发现，不声称操作系统凭据存储已实测成功或部署任何服务。
+
+补充成熟实现审查：Python keyring 的 Windows backend [公开源码](https://github.com/jaraco/keyring/blob/main/keyring/backends/Windows.py) 本次固定 blob `110075b2b3ccc6859d8d6e4282b14e48e4f36aac` 默认 enterprise persistence，不能把默认设置当成仅本机；按明确 LOCAL_MACHINE 契约选择。node-keytar 原项目已归档，不新增。WSL interop 继承启动用户权限，不能以此放宽权限；优先让当前工具在专属普通 Windows 账户内完成秘密存储与签名；不把明文传入 WSL 或模型。
