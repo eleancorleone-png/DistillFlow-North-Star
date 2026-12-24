@@ -14,21 +14,24 @@
 
 | 方向 | 当前实际切入点 | 何种证据才算进展 |
 |---|---|---|
-| 可靠接续 | NS-F01 / F06：恢复固定 FR040 资产、任务状态和精确验证；异步作业有自然需要时再研究官方 Events 等成熟机制。 | 新席能依据固定输入和实际终态完成下一实质动作；重复或故障不导致错误提交；不把回执、触发或归档等同于接续。 |
+| 可靠接续 | NS-F01 / F06 / F07：恢复固定 FR040 资产、任务状态和精确验证；异步作业有自然需要时再研究官方 Events 等成熟机制。 | 新席能依据固定输入和实际终态完成下一实质动作；重复或故障不导致错误提交；不把回执、触发或归档等同于接续。 |
 | 按需供给知识与工具 | NS-F01 / F05：任务直接定位固定研究证据并使用现成 Git 和工具；NS-F02：实际需要时安全准备凭据入口。 | 真实任务正确找到适用来源/版本、操作边界和合用工具；保留完整来源及回退，实际减少检索或操作摩擦。 |
-| 重复认知程序化 | NS-F06：程序核验冻结案例、账本计数及结果结构；当前 FR040 性能诊断分解确定性计算。 | 在原任务接口按精确契约成功，独立反例拒绝、可复现；实际避免模型手算/重复判断，不扩大已验证域。 |
+| 重复认知程序化 | NS-F06 / F08：程序核验冻结案例、账本计数及结果结构；当前 FR040 性能诊断分解确定性计算。 | 在原任务接口按精确契约成功，独立反例拒绝、可复现；实际避免模型手算/重复判断，不扩大已验证域。 |
 | 动态分配智能资源 | NS-F03：主控、独立评审与工程席按真实依赖分工；FR040 性能和验证问题可独立并行。 | 记录合格产出、实际总成本/时间、协调、失败与人工干预；没有可比基线不声称并行或增益更优。 |
 
 ## 当前反馈与可分配任务
 
 | ID | 实际反馈 / 证据 | 状态、影响 | 下一项行动与边界 |
 |---|---|---|---|
-| NS-F01 | FR040 已有真实合成快速筛选能力观测，但 8 个证据分片和多份固定提交增加恢复摩擦；[固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/1a0f16bdff2ff5665bcc39fc1105c54f48041b16/research/financial-lab/DF-FR-040-receipt.json)。专属原机已验证八片与内外摘要，七个白名单文件逐一回读一致（1,138,082 字节）。 | ACTIVE · 高；金融实验室实际接续 | 源码恢复已完成；独立复审定位 step、账本哈希、JSON/fsync 为待测阶段。工程席已受命独立构建有界的真实阶段计时诊断，尚未报告运行。仅公开源、合成行情、隔离工作区；不得将恢复或小规模性能观测当 M7/M8/G2 通过。 |
+| NS-F01 | FR040 八片、内外摘要、七个原件真实恢复，独立席完成原生隔离的阶段性能诊断。[FR043 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/2783ec326294a56185cc126b31bc3de2e10750b0/research/financial-lab/DF-FR-043-receipt.json) | CLOSED · 限定通过 | 160个合成案例×10000有效分钟三次结果完全一致；修正计时偏差后中位 1.279 秒，step/counter 约64%。不构成加速或 M7/M8/G2 验收。后续优化见 F08。 |
 | NS-F02 | 上一条凭据试点在输入格式阶段停止，零认证请求；旧合成令牌已撤销。[固定证据](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/b6627598992cd166f3436dddbda03a445f7a73ef/research/native-worktree-and-dependency-maintenance-20261225.md) | READY · 中；降低人工交接摩擦 | 采用 Windows PowerShell 5.1 自带掩码凭据对话框候选，用已知合成值验证完整、截断、取消。没有真实令牌；真实试点另获授权。专属交互会话不满足时 HOLD，不争用桌面。 |
-| NS-F03 | 独立研究席已实测原机公开只读及 Ubuntu 普通用户计算；并行写入/冲突隔离不是已证事实。[固定证据](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/80a7b02ad043555f7320d7b6bee9222157b6ee66/research/linux-dependency-repair-native-parallel-seats-20261225.md) | READY · 按自然需求 | 真实工程出现独立修改任务时，分别使用原生 Git worktree/隔离目录，主控审查后合并；记录实际冲突/成功和人工干预，不单独制造测试轮。 |
+| NS-F03 | 独立研究席此前实测原机只读及 Ubuntu 计算；本轮两个工程席在不同目录真实执行性能诊断与结构验证，安全共享已安装解释器只读，主控复核。[FR043 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/2783ec326294a56185cc126b31bc3de2e10750b0/research/financial-lab/DF-FR-043-receipt.json) | CLOSED · 限定并行执行 | 保留无真实冲突的本轮证据；未来真实并行代码合并时再使用独立 Git worktree。并行净增益未建立，不将多个席位等同于提速。 |
 | NS-F04 | 本地固定能力已有真实运行证据；30 分钟远程授予已按时关闭，长期入口与桌面活动会话仍有限制。[关闭回执](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/6a4d70fde998f1ca84e9028e8940c88cdefc203e/research/native-three-tool-private-mcp-deadline-closure-20261225.md) | HOLD · 按实际需要 | 优先原生工具；确有直接 MCP 长运行需求后独立评审安全边界与生命周期，必要时申请限定授权。不得自行启动持久服务或开放通用 Shell。 |
 | NS-F05 | 旧固定 Git 工作树落后公开当前版；通过原生匿名 fetch + 独立 worktree 同时保留旧版和当前版。两份现有 npm 依赖锁实际审计均返回零已知发现。[回执](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/b6627598992cd166f3436dddbda03a445f7a73ef/research/native-worktree-and-dependency-maintenance-20261225.md) | CLOSED · 已验证限定范围 | 复用 Git 和 npm 成熟工具；必要时再核查，不新增封装或无故依赖升级。 |
 
-| NS-F06 | FR040 固定源码的 checkpoint 未保存完整消费状态、哈希上下文；verify 未逐一核对 manifest 的案例 ID 和冻结顺序。独立复审实际检查了恢复后的公开源码。[冻结协议](https://github.com/eleancorleone-png/DistillFlow/blob/b2d174f8c2b7f440eedeb4bc50aeff9b3222c2d5/research/financial-lab/DF-FR-040-frozen-task.json) | READY · 高；可靠恢复及证据绑定 | 严格绑定 canonical case ID、输入摘要、AST、终态和每案例账本；优先成熟粗粒度案例分片原子完成/重跑机制，先做受控中断和篡改反证。不能改变原精确和耐久性契约；不能宣称中途恢复已通过。 |
+| NS-F06 | 旧 verify 仅检查案例ID唯一性。独立实测原版错误接受三类错位/替换，候选函数正确拒绝；真实 CLI 对原结果通过、原版错序误放、候选错序拒绝。[FR043 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/2783ec326294a56185cc126b31bc3de2e10750b0/research/financial-lab/DF-FR-043-receipt.json) | CLOSED · 局部修复候选 | 补丁固定归档，原件未覆盖；只核验结构和 ID 顺序，未独立重算账本或正式合并。恢复未解决，分为 F07。 |
+
+| NS-F07 | 原检查点不持久化完整消费状态和哈希上下文，不可直接恢复流。[FR043 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/2783ec326294a56185cc126b31bc3de2e10750b0/research/financial-lab/DF-FR-043-receipt.json) | READY · 高 | 真正需要长程/中断工作时，优先案例分片原子完成/恢复，在同等耐久性契约下建崩溃、重复、篡改反证，固定输入和结果。先复用成熟执行器，不降低质量换提速。 |
+| NS-F08 | 三次小规模诊断的 step/counter 为主要热点，哈希复制与检查点仍有显著占比。[FR043 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/2783ec326294a56185cc126b31bc3de2e10750b0/research/financial-lab/DF-FR-043-receipt.json) | READY · 高 | 在相同小负载、精确整数、完整账本与同硬件环境下，先定位 step 内真实热点再做不带 profiler 的匹配对照。优先现有 NumPy/成熟编译器方案按需评估；不预设加速、不要盲目扩到 1 亿。 |
 
 最后同步：2026-12-25（UTC+08），只记录上述已知证据；研究席未报告完成的工作不得标为 CLOSED。
