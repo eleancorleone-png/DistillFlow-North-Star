@@ -1,0 +1,72 @@
+name: North Star pinned offline supply
+on:
+  push:
+    branches:
+      - experiment/opencode-offline-supply-20261224
+    paths:
+      - .github/workflows/opencode-offline-supply-20261224.yml
+permissions: {}
+jobs:
+  public-offline-supply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Obtain exact public assets and verify without executing them
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p bundle
+          cd bundle
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-redirs 3 --max-time 240 --max-filesize 131273528 'https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-windows-x64.zip' -o opencode-windows-x64.zip
+          curl --fail --silent --show-error --max-time 30 --proto '=https' 'https://raw.githubusercontent.com/anomalyco/opencode/v2.6.7/LICENSE' -o OPENCODE-LICENSE.txt
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-redirs 3 --max-time 60 --max-filesize 10485760 'https://codeload.github.com/eleancorleone-png/DistillFlow-North-Star/tar.gz/e9a684483c25758c6ae75ef08414c2cdba70b8a9' -o northstar-source-e9a6844.tar.gz
+          curl --fail --silent --show-error --max-time 30 --proto '=https' 'https://api.github.com/repos/eleancorleone-png/DistillFlow-North-Star/git/trees/e9a684483c25758c6ae75ef08414c2cdba70b8a9?recursive=1' -o source-tree.json
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,stat,tarfile,zipfile
+          from pathlib import Path
+          def digest(p):
+              with p.open("rb") as f:
+                  return hashlib.file_digest(f,"sha256").hexdigest()
+          p=Path("opencode-windows-x64.zip")
+          expected="f0714eb89b2dc8390b75f1a739f7ac6bd1a873b046db6673672dd9d8d939f1c2"
+          assert p.stat().st_size==131273528 and digest(p)==expected
+          with zipfile.ZipFile(p) as z:
+              rows=z.infolist()
+              assert 0<len(rows)<100 and sum(i.file_size for i in rows)<1000000000
+              names=[]
+              for i in rows:
+                  s=i.filename; q=pathlib.PurePosixPath(s)
+                  assert not q.is_absolute() and ".." not in q.parts and chr(92) not in s and ":" not in s and not stat.S_ISLNK(i.external_attr>>16)
+                  names.append(s.casefold())
+              assert len(names)==len(set(names)) and z.testzip() is None
+          lic=Path("OPENCODE-LICENSE.txt")
+          assert digest(lic)=="625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b"
+          source=Path("northstar-source-e9a6844.tar.gz")
+          tree=json.loads(Path("source-tree.json").read_text())
+          assert not tree.get("truncated") and tree["sha"]=="e9a684483c25758c6ae75ef08414c2cdba70b8a9"
+          expected_blobs={i["path"]:(i["sha"],i["size"]) for i in tree["tree"] if i["type"]=="blob"}
+          with tarfile.open(source) as t:
+              members=t.getmembers(); assert len(members)<500 and sum(i.size for i in members)<20000000
+              assert all(i.isfile() or i.isdir() for i in members)
+              seen=set(); actual={}
+              for i in members:
+                  q=pathlib.PurePosixPath(i.name)
+                  assert not q.is_absolute() and ".." not in q.parts and chr(92) not in i.name and ":" not in i.name
+                  assert i.name.casefold() not in seen; seen.add(i.name.casefold())
+                  if i.isfile():
+                      b=t.extractfile(i).read(); rel=i.name.split("/",1)[1]
+                      actual[rel]=(hashlib.sha1(b"blob "+str(len(b)).encode()+bytes([0])+b).hexdigest(),len(b))
+              assert actual==expected_blobs and len(actual)==37
+          receipt={"status":"PUBLIC_OFFLINE_SUPPLY_VERIFIED_NOT_EXECUTED","run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],"workflow_commit":os.environ["GITHUB_SHA"],"opencode":{"tag":"v2.6.7","bytes":p.stat().st_size,"sha256":expected,"zip_members":len(rows),"crc":"PASS","license_sha256":digest(lic)},"source":{"commit":tree["sha"],"files":len(actual),"all_git_blobs":"PASS","sha256":digest(source),"bytes":source.stat().st_size},"model_calls":0,"upstream_binary_executed":False,"original_machine_install":"NOT_RUN"}
+          Path("receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print(json.dumps(receipt))
+          PY
+      - name: Temporary verified offline package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: northstar-opencode-v2.6.7-offline
+          path: bundle/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
