@@ -41,6 +41,6 @@
 | NS-F12 | 输出构造候选29边界及1600800行完全等价；同云端3对无profiler计时，中位整体仅0.51%低而目标内核慢3.09%，方向不一致。未改生成阶段也大幅波动。[FR046 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/5cbeb7e5269bf406d889af3c4c3c45f35b1b0207/research/financial-lab/DF-FR-046-receipt.json) | CLOSED · 不采纳负面候选 | 保留原实现与精确证据，不为微差重复。原机同硬件与正式规模HOLD。 |
 
 | NS-F13 | 重复核对固定科研资产出现真实摩擦。[项目级核验证据 Skill](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/eff89abff4607dc70041b22a47163ae80b4c8359/.agents/skills/verify-public-research-evidence/SKILL.md) 已通过标准格式验证；独立席实际用该 Skill 复核 FR046 源、manifest、全部6份结果和计时，发现未修改阶段明显波动。[FR046 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/5cbeb7e5269bf406d889af3c4c3c45f35b1b0207/research/financial-lab/DF-FR-046-receipt.json) | CLOSED · 项目级显式使用 | 作为直接可用的可选能力；尚未证明 Dot 原生自动发现、全局安装或净增益。后续有需要时复用，勿挤占无关任务上下文。 |
-| NS-F14 | FR044 案例级原子恢复已限定通过，但可信 ID 与自摘要是否能发现互异 ledger+summary 一同错绑尚未验证。外部 Codex 试用在初始化HOLD。 | ACTIVE · 真正的验证边界 | 新独立席在纯合成DB副本做最小错绑反例、与可信固定基线比较；分清偶然混淆及可连同摘要重伪造的攻击，不盲目加复杂认证层。 |
+| NS-F14 | 实际交换两合法 case 的 ledger+summary、另作误复制后，旧 verifier 均接受；前者总计完全相同，可信先前原件对比均拒绝。[FR047 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/82689ae257c6c60c84d64b8d0e953013420d857b/research/financial-lab/DF-FR-047-receipt.json) | CLOSED · 结构边界已证实 | 不推翻 FR044 trusted runner 恢复；真正需要独立派发/不可信 worker 时绑定输入作业与返回证据，并用独立期望摘要/精确验证；无此需求不建通用认证平台。 |
 
 最后同步：2026-12-25（UTC+08），只记录上述已知证据；研究席未报告完成的工作不得标为 CLOSED。
