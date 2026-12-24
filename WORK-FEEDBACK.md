@@ -31,7 +31,7 @@
 
 | NS-F06 | 旧 verify 仅检查案例ID唯一性。独立实测原版错误接受三类错位/替换，候选函数正确拒绝；真实 CLI 对原结果通过、原版错序误放、候选错序拒绝。[FR043 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/2783ec326294a56185cc126b31bc3de2e10750b0/research/financial-lab/DF-FR-043-receipt.json) | CLOSED · 局部修复候选 | 补丁固定归档，原件未覆盖；只核验结构和 ID 顺序，未独立重算账本或正式合并。恢复未解决，分为 F07。 |
 
-| NS-F07 | 原检查点不持久化完整消费状态和哈希上下文，不可直接恢复流。[FR043 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/2783ec326294a56185cc126b31bc3de2e10750b0/research/financial-lab/DF-FR-043-receipt.json) | READY · 高 | 真正需要长程/中断工作时，优先案例分片原子完成/恢复，在同等耐久性契约下建崩溃、重复、篡改反证，固定输入和结果。先复用成熟执行器，不降低质量换提速。 |
-| NS-F08 | 三次小规模诊断的 step/counter 为主要热点，哈希复制与检查点仍有显著占比。[FR043 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/2783ec326294a56185cc126b31bc3de2e10750b0/research/financial-lab/DF-FR-043-receipt.json) | READY · 高 | 在相同小负载、精确整数、完整账本与同硬件环境下，先定位 step 内真实热点再做不带 profiler 的匹配对照。优先现有 NumPy/成熟编译器方案按需评估；不预设加速、不要盲目扩到 1 亿。 |
+| NS-F07 | 原检查点不持久化完整消费状态和哈希上下文，不可直接恢复流。[FR043 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/2783ec326294a56185cc126b31bc3de2e10750b0/research/financial-lab/DF-FR-043-receipt.json) | ACTIVE · 高 | 原机连接 OFFLINE；已切换云端隔离小型合成案例，先验证 SQLite 原子完整案例分片恢复（云端结果不代表原机）。优先案例分片原子完成/恢复，在同等耐久性契约下建崩溃、重复、篡改反证，固定输入和结果。先复用成熟执行器，不降低质量换提速。 |
+| NS-F08 | 三次小规模诊断的 step/counter 为主要热点，哈希复制与检查点仍有显著占比。[FR043 固定回执](https://github.com/eleancorleone-png/DistillFlow/blob/2783ec326294a56185cc126b31bc3de2e10750b0/research/financial-lab/DF-FR-043-receipt.json) | ACTIVE · 高（原机实测 HOLD） | 独立席已基于真实源码准备分离 cProfile 与窄计时诊断；原机离线，冻结待测条件，避免与恢复席争用资源。在相同小负载、精确整数、完整账本与同硬件环境下，先定位 step 内真实热点再做不带 profiler 的匹配对照。优先现有 NumPy/成熟编译器方案按需评估；不预设加速、不要盲目扩到 1 亿。 |
 
 最后同步：2026-12-25（UTC+08），只记录上述已知证据；研究席未报告完成的工作不得标为 CLOSED。
