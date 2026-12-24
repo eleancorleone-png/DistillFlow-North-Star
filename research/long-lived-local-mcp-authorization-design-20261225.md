@@ -1,0 +1,18 @@
+# Proposed long-lived local North Star MCP entry (2026-12-25 UTC+08)
+
+**Decision gate: candidate design and synthetic credential test only. No persistent credential, scheduled task, service, or aggregated remote endpoint has been registered.**
+
+## Reuse
+- Verified official Secure MCP Tunnel, dedicated ordinary Windows/WSL2 user, mature FastMCP composition and visibility filters, official filesystem MCP, bounded Linux job adapter, signed Edge-based Playwright MCP. Do not introduce a second tunnel transport, remote shell, or orchestration platform unless real limitations justify it.
+- Initial durable candidate should offer only verified, explicitly allowlisted file operations within a dedicated synthetic/data root and fixed named-job status/start with idempotence, not arbitrary local shell or arbitrary path access. Browser candidate starts from an isolated profile; do not expose arbitrary file upload, shell/code evaluation, or access to existing signed-in browser profiles. Direct Windows desktop control is separate and remains unqualified; UIA allowlist does not restrict effects to a particular app.
+
+## Credential and lifecycle
+- Current-user Windows DPAPI (not LocalMachine) is a candidate to protect one restricted tunnel runtime credential at rest outside all exposed file roots. Actual synthetic proof: 314 encrypted bytes produced; SHA-256 2d7c35c6cbfeab79fa812358224e4347c2bf2c2341854df03fa7f8445dd194d5; new process decrypted exact dummy string with no real API key. DPAPI protects against other accounts/offline file exposure, not malicious processes running as the same user. Never expose an unbounded execution or broad desktop capability in that trust boundary.
+- Use user-performed private entry, restricted Tunnels Read + Use credential, no model API permission, no raw key in command line, logs, repository, screenshots or child environment. Verify subprocess env whitelist and fail-closed deployment scope. Preserve original limited trial evidence.
+- Candidate: Windows Task Scheduler interactive-token at dedicated-account logon, ordinary run level; does not store a Windows login password. Microsoft documents that an existing interactive session is required. Do not implement silent login, auto elevation, system-service/S4U workaround or change Windows password rules. Restart after user logs in once, not automatically while logged out.
+- Test one bounded extended run first: launch in existing dedicated session, explicit time limit and stop control, private tunnel only, no concurrent same-ID stdio client; verify host switch/locked desktop and connection loss as separate cases, user-directed shutdown, no orphan process, restart and data persistence. Automatic logon task and encrypted real credential require separate user authorization; remote tool expansion requires its own scope and evidence.
+
+## Remaining gate
+Independent review of OS/account boundary and tool exposure, gateway downstream secrets, runtime version advisories and signature, resource limits, browser origin/file policies, actual remote aggregate read and safe write, timeout/stop/reopen evidence. If these fail, retain the already-working native local tool path and single-purpose tunnel rather than weaken controls. User need not approve every normal offline tool installation, but long-lived network access remains a decision for the user.
+
+Sources: https://developers.openai.com/api/docs/guides/secure-mcp-tunnels ; https://learn.microsoft.com/en-us/windows/win32/taskschd/principal-logontype ; https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata ; https://gofastmcp.com/docs/servers/visibility .
