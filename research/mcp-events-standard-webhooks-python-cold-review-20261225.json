@@ -1,0 +1,39 @@
+{
+  "status": "GO_SCOPED_LOCAL_SIGNATURE_INTEROPERABILITY",
+  "primary_assets": "https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/9bcfb67b45e96ba9539401887aaad2f129bae67d/research/mcp-events-standard-webhooks-python-source-assets-20261225.json",
+  "independent_review": {
+    "source_commit": "0b7180a233eee5cc91dfaed6bef7d87379fe5ddc",
+    "source_match": "Five upstream Git blobs matched; Python MIT license and root Apache-2.0 retained.",
+    "rerun_receipts_byte_exact": {
+      "python": "327dfeb7e0e53f6c4ac05dfae1ecb45e72131c2694260051f34be49be7fac040",
+      "sdk": "f4d4717085f47fb02716c04949bb50bb1a351c70eb60dc4fcfccad2eb744f94c"
+    },
+    "new_negative_controls": {
+      "python_constructor_accepts_missing_prefix": true,
+      "python_constructor_accepts_one_byte": true,
+      "python_constructor_accepts_65_byte": true,
+      "python_constructor_accepts_invalid_base64_character": true,
+      "python_empty_rejected": true,
+      "sdk_short_key_throws_TypeError": true,
+      "sdk_same_envelope_twice_event": true,
+      "sdk_wrong_key": 401,
+      "sdk_future_signature": 400,
+      "sdk_missing_timestamp": 400,
+      "sdk_signed_bad_schema": 400,
+      "sdk_rotation_dual_signature_one_valid": "accept",
+      "sdk_unknown_subscription": 503,
+      "sdk_cross_subscription_same_key": "accept",
+      "sdk_cross_subscription_distinct_key": 401
+    },
+    "synthetic_controls_input_sha256": "c78b09204a180028e30d2efe20572cddeefb7a2f89799426fade04fb6206b605",
+    "sdk_verifier_sha256": "8a38000a3ca7a70a571f50590e8e671d6f9f50810acdacd76d75ef10188269fa",
+    "limitations": "Independent rerun matched both receipts; extended controls observed through tool stdout, synthetic input SHA retained. No system-wide network isolation proof, no actual callback or native wake."
+  },
+  "actual_findings": "The upstream source candidate resolves the local dependency-supply blocker for symmetric signing. Both verifiers accept a correctly signed but mismatched event ID, so enforce event-id/header equality outside the crypto library. Per-subscription distinct keys and independently bound authenticated principal, subscription ID, event name, and event ID are required. Durable de-duplication is not signature timestamp validation. Strict whsec_ and padded base64 encoding, decoded 24–64 bytes are required at subscription create/refresh.",
+  "skill_use": {
+    "source": "https://github.com/standard-webhooks/standard-webhooks/blob/0b7180a233eee5cc91dfaed6bef7d87379fe5ddc/skills/receiving-webhooks/SKILL.md",
+    "blob": "5808277457565901b5b5a0a19a343351331722d0",
+    "actual": "Discovered and read as current-task guidance; its replay wording is overbroad, and acknowledgement must follow durable intake. The findings above independently demonstrate the caveat."
+  },
+  "native_status": "HOLD: real plugin transport, callback challenge and subscription, persistent credential lifecycle and actual new turn not proven."
+}
