@@ -46,4 +46,6 @@
 | NS-F15 | 四个真实独立云进程重查 FR044 固定结果，首claim 1、重复同/不同事件 claim0，8项控制拒绝，最终一条持久 claim、两条投递、grant关闭，真实下一动作0。[持久对账固定回执](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/6bde36547df38748acf794767efdb3ce04338e05/research/mcp-events-persistent-claim-20261225.md) | CLOSED · 本地持久对账限定通过 | 复用 SQLite 原子 claim 作接续资格；仍需实际行动、崩溃后确认和原生新turn证明，不等于 exactly-once。 |
 | NS-F16 | 公开 Skills 检索命中官方仓和 Hookdeck Events skill；该供应商额外账户/密钥/费用未知，示例URL secret不合边界。[公开 Skills 生态研究](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/996b70134e0f852406761cb06a584ecf5175517e/research/public-agent-skills-ecosystem-20261225.md) | CLOSED · 实际发现/择优反证 | 只按真实任务搜索，先现有原生/官方源、后社区；检查许可、版本、脚本权限与实际贡献，不建市场、不默认安装。 |
 
+| NS-F17 | 实际由标准签名合成事件对固定 FR044 原件生成可核验结果索引，不仅认领。首次事务内强制退出71后独立进程确认零记录；重开原子提交1份行动和索引，同事件/异事件同结果不重复写；十项拒绝零读取/写入，冷评另五进程独立复跑通过。[固定冷审证据](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/17ab081fc32fe53b5f2636633f96c9ea4e6579f5/research/mcp-events-local-atomic-effect-cold-review-20261225.json) | CLOSED · 本地合成原子效果限定通过 | 不等于真实 native callback、平台新turn、外部 exactly-once、断电/提交后故障或并发；用户今晚原机可连接，等待 F10 保护凭据合成资格。当前无值得再扩的云端同类验证，不制造轮次。 |
+
 最后同步：2026-12-25（UTC+08），只记录上述已知证据；研究席未报告完成的工作不得标为 CLOSED。
