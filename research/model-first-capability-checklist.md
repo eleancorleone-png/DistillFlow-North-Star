@@ -161,3 +161,10 @@
 原机同样以专属普通 Windows 身份、Ubuntu UID1000 门槛，实际 PowerShell stdin → `wsl.exe --exec python3 -I -c <固定校验程序>`。正例真实返回 2993 字节与相同 SHA；故意附加非法字符得 base64.strict_mode 错误、非零退出；末尾 `STRICT_NATIVE_STDIN_OK`。没有写入、脚本执行、凭据、模型请求或新依赖。仅说明载荷可被精确验证，不给任意代码执行权限。以后读取固定公开源、需要传递时使用此模式；如要真正运行文件，仍需单独遵守现有任务权限、隔离目标及安全校验。
 
 当前七方向均已获得至少限定的实际观察，不代表通过全部产品能力。下一高价值候选：源码定位里真正复杂、多文件关联的实际任务，对比 Aider repo-map/SolidLSP 与现有 Git/ripgrep；先固定真实源码问题再决定是否安装，避免追求工具数量。原生自动唤醒及已暂停权限路线依旧 HOLD。一次性备用接续仅用于平台回合结束后的实际恢复，不能算持续后台运行证明。
+
+
+## G02 下一实际动作已开始：Aider RepoMap 模块继承
+
+已经读取 [v0.86.2 固定 repomap.py](https://github.com/Aider-AI/aider/blob/v0.86.2/aider/repomap.py)（blob 541bba6ef4a5385b8cf032201ec6e3f3e32a6ea6，与当前 main 所读原件一致），[官方 repo map 文档](https://aider.chat/docs/repomap.html)。构建标签/图排名采用 tree-sitter、grep-ast 及 networkx；源码对 main_model 的实际使用只涉及 token_count（仍应核查整个调用链和依赖，不先假设没有外部调用）。因此优先尝试独立 RepoMap 接口配本地 token计数适配，而不启动 Aider 的对话模型或配置 API Key。
+
+下一步（已开始读证据，尚未安装/运行）：用隔离云环境、固定源码及官方依赖，在真实多文件 FR048 已保留公开源码定位问题上比较已有 ripgrep 与 Aider RepoMap；明确所用源与 runner 版本可能不同，检查定位生产者/验收绑定、事务消费、真实副作用的文件/符号是否齐全，记录漏项、模型可见输出及成本边界。若基础搜索已足够或安装成本不合理，可直接否决新依赖；不因构想而集成全框架。原机工作已结束本项验证，后续不需 Owner 在电脑前操作。
