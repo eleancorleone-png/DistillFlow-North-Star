@@ -1,0 +1,105 @@
+{
+  "status": "GO_SCOPED_ACTUAL_NATURAL_FR048_PRODUCER_TO_LOCAL_SIGNED_SDK_ARTIFACT",
+  "actual_run": "https://github.com/eleancorleone-png/DistillFlow/actions/runs/51690872450/job/159788707945",
+  "source_commit": "375aae6f5c4f54f1aadae1437639edf613c3afa1",
+  "staging_commit": "258c64c039ecfff491116a9d2216e5c6953f06b9",
+  "fixed_evidence": "https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/cbf14c79da4c5036a5f30a87fbcf87542f7ae396/research/fr048-events-real-task-run-20261225.json",
+  "actual_navigation": "https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/984e655f7ce39727082d68049881667fc510c13c/research/fr048-events-owner-research-navigation-20261225.json",
+  "actual_machine": {
+    "status": "PASS_ACTUAL_SCOPED_FR_M11_EXIT_TO_SIGNED_LOCAL_SDK_EFFECT",
+    "sdk_version": "2.6.0",
+    "terminal_sha256": "8a386232c0b17887689eda02a8d24994a0ceb8a5e55abe288363e8c0cc642d13",
+    "producer": {
+      "deployment": "NOT_DONE",
+      "observed_and_verified": "2026-12-25T00:03:49.812824+00:00",
+      "producer_duration_ns": 195893564,
+      "producer_exit": "2026-12-25T00:03:49.812196+00:00",
+      "producer_exit_code": 0,
+      "producer_program_sha256": "ac64b6b968811e6f7e273af6171914f0ed0771081d5153147bfd006b1d436a5e",
+      "producer_start": "2026-12-25T00:03:49.616294+00:00",
+      "producer_status": "PASS_SCOPED_LOCAL_STATIC_PROJECTION_AND_REUSED_MOCK_DOM",
+      "real_data": false,
+      "receipt_sha256": "fcec3493617023a9225888162f23c6fb6aee9f6dbec95c3e1fc38a825152dc28",
+      "result_sha256": "42b3b979b5e44c72950b6cd12cdf4fcdcde7bfb2f838d775bcc8e631643a2f19",
+      "status": "completed",
+      "task": "DF-FR-M11-FR040-047-LOCAL-PROJECTION"
+    },
+    "events_signed_at": "2026-12-25T00:03:49.813094+00:00",
+    "observations": [
+      {
+        "label": "first",
+        "status": "ARTIFACT_COMMITTED",
+        "sdk_verified": true,
+        "start": "2026-12-25T00:03:49.997Z",
+        "finish": "2026-12-25T00:03:50.032Z",
+        "elapsed_ms": 35.268253000000016,
+        "action_writes": 1,
+        "artifact_writes": 1,
+        "delivery_writes": 1,
+        "artifact_sha256": "21ee848d03988221276249b0ba62a2c6b60dc68881f214dac50117191c6105d5"
+      },
+      {
+        "label": "exact_replay",
+        "status": "RECONCILED_REDELIVERY",
+        "sdk_verified": true,
+        "start": "2026-12-25T00:03:50.032Z",
+        "finish": "2026-12-25T00:03:50.034Z",
+        "elapsed_ms": 1.5515300000000138,
+        "action_writes": 0,
+        "artifact_writes": 0,
+        "delivery_writes": 0,
+        "artifact_sha256": "21ee848d03988221276249b0ba62a2c6b60dc68881f214dac50117191c6105d5"
+      },
+      {
+        "label": "distinct_event_same_result",
+        "status": "RECONCILED_SAME_RESULT",
+        "sdk_verified": true,
+        "start": "2026-12-25T00:03:50.034Z",
+        "finish": "2026-12-25T00:03:50.039Z",
+        "elapsed_ms": 5.43443400000001,
+        "action_writes": 0,
+        "artifact_writes": 0,
+        "delivery_writes": 1,
+        "artifact_sha256": "21ee848d03988221276249b0ba62a2c6b60dc68881f214dac50117191c6105d5"
+      }
+    ],
+    "artifact_sha256": "21ee848d03988221276249b0ba62a2c6b60dc68881f214dac50117191c6105d5",
+    "artifact_bytes": 4259,
+    "counts": {
+      "actions": 1,
+      "derived_artifacts": 1,
+      "accepted_delivery": 2
+    },
+    "source_reads": {
+      "receipt": 3,
+      "projection": 3
+    },
+    "integrity": "ok",
+    "closed_grant_rejected": 503,
+    "blocked_fetch_attempts": 0,
+    "real_subscriptions": 0,
+    "real_callbacks": 0,
+    "external_actions": 0,
+    "real_data": false,
+    "formal_acceptance": "HOLD"
+  },
+  "independent_cold": {
+    "status": "GO_SCOPED",
+    "real_connector_log_utf8_bytes": 25271,
+    "raw_log_with_BOM_sha256": "5b7c252e6de231f019fb5da4e61f0fc91288d1d29e286823f5dc4e48b69bc42e",
+    "receipt_navigation_compact_bytes": 6582,
+    "receipt_navigation_compact_sha256": "c3c6a7f1c9cf39b524bbdcc415a598a302eb0bff755d336aad6594ed3916beda",
+    "terminal_compact_bytes": 664,
+    "terminal_recomputed_sha256": "8a386232c0b17887689eda02a8d24994a0ceb8a5e55abe288363e8c0cc642d13",
+    "navigation_compact_bytes": 4259,
+    "navigation_recomputed_sha256": "21ee848d03988221276249b0ba62a2c6b60dc68881f214dac50117191c6105d5",
+    "actual_validation": "R2 isolated exact-tree gate, 11 source blobs, 10 fixed SHA input files, SDK2.6 lock15 packages, actual producer subprocess exit0 with pinned receipt and projection, signed event after terminal, three verified handler deliveries, first writes1/1/1, same event0/0/0, distinct same result0/0/1. Final integrity/FK and closed-grant reject503. Exact artifact computed independently from actual log."
+  },
+  "r1": {
+    "hold_source": "https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/d5744f0522d9654e78a01901855aaa0f490f7f65/research/fr048-events-real-task-first-attempt-hold-20261225.json",
+    "actual_error": "STAGING_EXACT_TREE_NO_WORKFLOWS, no SDK or producer run.",
+    "raw_log_sha256": "488afd95e3efa856e4f0f59fa8d26f88182dd31b13c670dc1487bb4213c442a8",
+    "root_actual_minimal_git_test": "Subdir git ls-tree -r reports subtree-relative paths; --full-tree reports repo root. Fixed R1 vs R2 connector exact validate_binding.py blobs distinct, R1 line raw_git('ls-tree','-r','-z',ref), R2 raw_git('ls-tree','--full-tree','-r','-z',ref). Unchanged strict tree gate then passed on R2."
+  },
+  "boundary": "Single standard GitHub-hosted job sequentially performs real producer and official SDK verifier using dummy signing key/local Request; not actual MCP platform webhooks, new Dot turn, long-term workflow, cross-host exact-once, external side effects, production authorization, actual market data or deployed console. No real subscription or callback; no added paid model calls."
+}
