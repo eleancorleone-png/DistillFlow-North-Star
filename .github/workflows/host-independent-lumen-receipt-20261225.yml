@@ -1,0 +1,153 @@
+name: Independent Lumen receipt verification
+on:
+  push:
+    branches:
+      - 'experiment/host-independent-lumen-receipt-20261225'
+    paths:
+      - '.github/workflows/host-independent-lumen-receipt-20261225.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify fixed public synthetic evidence with Python standard library
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import copy
+          import hashlib
+          import itertools
+          import json
+          import urllib.request
+          from datetime import datetime
+          
+          BASE = 'https://raw.githubusercontent.com/eleancorleone-png/DistillFlow/'
+          P = '/vision/aster-legacy/successors/lumen/collaboration/rca-pilot-001-'
+          REQ = '39714313bbf716a237cd9d586d962f8b5d122279'
+          RESP = '72c9e810d7bdd7dd7a61703899d1004bd0ec951d'
+          REQ_BLOB = '7b5616ece51cfbdc31b1043f9daa0095dd2ef962'
+          RESP_BLOB = '3f0e875efc7613a6e08a35c55be15d8b911c32bc'
+          
+          def check(condition, label):
+              if not condition:
+                  raise ValueError(label)
+          
+          def pairs(items):
+              value = {}
+              for k, v in items:
+                  check(k not in value, 'duplicate JSON key')
+                  value[k] = v
+              return value
+          
+          def parse(value):
+              return json.loads(value, object_pairs_hook=pairs, parse_constant=lambda _: (_ for _ in ()).throw(ValueError('nonfinite JSON')))
+          
+          def git_blob(b):
+              return hashlib.sha1(b'blob ' + str(len(b)).encode('ascii') + b'\\0' + b).hexdigest()
+          
+          def sha256(b):
+              return hashlib.sha256(b).hexdigest()
+          
+          def read_fixed(commit, kind, expected):
+              with urllib.request.urlopen(BASE + commit + P + kind + '.json', timeout=20) as response:
+                  content = response.read(100001)
+              check(len(content) <= 100000, 'input size')
+              check(git_blob(content) == expected, 'fixed blob mismatch')
+              return content
+          
+          def keys(obj, expected):
+              check(type(obj) is dict and set(obj) == set(expected), 'unexpected fields')
+          
+          def integer(value, low, high):
+              check(type(value) is int and low <= value <= high, 'integer bound')
+          
+          def verify(request, response):
+              keys(request, ['schema','request_id','synthetic_only','seats','cases'])
+              check(request['schema'] == 'lumen-dot.synthetic-subsets.v1' and request['request_id'] == 'rca-pilot-001' and request['synthetic_only'] is True and type(request['seats']) is int and request['seats'] == 2, 'request metadata')
+              check(type(request['cases']) is list and len(request['cases']) == 3, 'case count')
+              answers = {}
+              for i, case in enumerate(request['cases'], 1):
+                  keys(case, ['id','a','m','r','parity'])
+                  check(case['id'] == f'x{i}', 'case binding')
+                  a, m, r, parity = case['a'], case['m'], case['r'], case['parity']
+                  check(type(a) is list and 5 <= len(a) <= 12, 'vector count')
+                  for n in a:
+                      integer(n, 0, 20)
+                  integer(m, 2, 10)
+                  integer(r, 0, m-1)
+                  check(parity in ('any','even'), 'parity')
+                  count = 0
+                  for size in range(len(a)+1):
+                      if parity == 'even' and size % 2:
+                          continue
+                      count += sum(sum(a[j] for j in subset) % m == r for subset in itertools.combinations(range(len(a)), size))
+                  answers[case['id']] = count
+              check(response['schema'] == 'lumen-dot.synthetic-subsets.response.v1' and response['request_id'] == request['request_id'] and response['synthetic_only'] is True and response['request_blob_sha'] == REQ_BLOB, 'response binding')
+              check(response['status'] == 'PASS_TRANSPORT_AND_SCORING_SCOPED' and type(response['official_submitted']) is int and response['official_submitted'] == 2, 'response status')
+              check(response['oracle']['answers'] == answers and all(type(x) is int for x in response['oracle']['answers'].values()), 'reported oracle differs')
+              rows = response['results']
+              check(type(rows) is list and len(rows) == 2 and {row['seat_id'] for row in rows} == {'a','b'}, 'seat identities')
+              scores = {}
+              for row in rows:
+                  check(type(row['original']) is str, 'original type')
+                  raw = row['original'].encode('utf-8')
+                  check(type(row['server_utf8_bytes']) is int and row['server_utf8_bytes'] == len(raw), 'answer byte length')
+                  check(row['server_sha256'] == sha256(raw), 'answer digest')
+                  result = parse(raw)
+                  keys(result, answers)
+                  for v in result.values():
+                      integer(v, 0, 4096)
+                  points = {k:int(result[k] == answers[k]) for k in answers}
+                  check(row['format_valid'] is True and row['points'] == points and all(type(x) is int for x in row['points'].values()) and type(row['total']) is int and row['total'] == sum(points.values()) and type(row['maximum']) is int and row['maximum'] == 3, 'score discrepancy')
+                  check(datetime.fromisoformat(row['submitted_at'].replace('Z', '+00:00')).tzinfo is not None, 'receipt time')
+                  scores[row['seat_id']] = {'score':sum(points.values()), 'maximum':3, 'sha256':sha256(raw), 'bytes':len(raw)}
+              return answers, scores
+          
+          request_bytes = read_fixed(REQ, 'request', REQ_BLOB)
+          response_bytes = read_fixed(RESP, 'response', RESP_BLOB)
+          request, response = parse(request_bytes), parse(response_bytes)
+          answers, scores = verify(request, response)
+          check(all(row['score'] == 3 for row in scores.values()), 'expected archived pilot all correct')
+          
+          negatives = []
+          def rejects(name, fn):
+              try:
+                  fn()
+              except (ValueError, KeyError, TypeError):
+                  negatives.append(name)
+              else:
+                  raise RuntimeError('incorrect accept: ' + name)
+          
+          def with_response(mutator):
+              modified = copy.deepcopy(response)
+              mutator(modified)
+              verify(request, modified)
+          
+          def with_request(mutator):
+              modified = copy.deepcopy(request)
+              mutator(modified)
+              verify(modified, response)
+          
+          def replace_original(modified, original):
+              row = modified['results'][0]
+              row['original'] = original
+              row['server_utf8_bytes'] = len(original.encode('utf-8'))
+              row['server_sha256'] = sha256(original.encode('utf-8'))
+          
+          rejects('request_duplicate_key', lambda: parse(b'{"schema":"a","schema":"b"}'))
+          rejects('request_substituted_case', lambda: with_request(lambda d: d['cases'][0].update({'id':'x2'})))
+          rejects('request_boolean_integer', lambda: with_request(lambda d: d['cases'][0].update({'m':True})))
+          rejects('wrong_request_binding', lambda: with_response(lambda d: d.update({'request_blob_sha':'0'*40})))
+          rejects('duplicate_seat', lambda: with_response(lambda d: d['results'][1].update({'seat_id':'a'})))
+          rejects('answer_byte_length', lambda: with_response(lambda d: d['results'][0].update({'server_utf8_bytes':99})))
+          rejects('answer_hash', lambda: with_response(lambda d: d['results'][0].update({'server_sha256':'0'*64})))
+          rejects('answer_duplicate_key_even_if_rehashed', lambda: with_response(lambda d: replace_original(d, '{"x1":6,"x1":6,"x2":24,"x3":108}')))
+          rejects('answer_boolean_even_if_rehashed', lambda: with_response(lambda d: replace_original(d, '{"x1":true,"x2":24,"x3":108}')))
+          rejects('answer_wrong_value_even_if_rehashed', lambda: with_response(lambda d: replace_original(d, '{"x1":7,"x2":24,"x3":108}')))
+          rejects('score_substitution', lambda: with_response(lambda d: d['results'][0].update({'total':2})))
+          rejects('request_fixed_blob_mutation', lambda: check(git_blob(request_bytes+b' ') == REQ_BLOB, 'fixed blob mismatch'))
+          rejects('response_fixed_blob_mutation', lambda: check(git_blob(response_bytes+b' ') == RESP_BLOB, 'fixed blob mismatch'))
+          print('AUDIT_RESULT=' + json.dumps({'status':'PASS_STATIC_RECEIPT_AUDIT_ONLY','request':{'commit':REQ,'blob_sha1':git_blob(request_bytes),'file_sha256':sha256(request_bytes)},'response':{'commit':RESP,'blob_sha1':git_blob(response_bytes),'file_sha256':sha256(response_bytes)},'oracle':answers,'seats':scores,'rejected_controls':negatives,'recorded_car_state':response['car_status'],'recorded_resource_unknowns':{k:response['resources'][k] for k in ['model_build','reasoning_effort','tokens','cost_internal']},'new_model_calls':0,'new_car_calls':0,'native_wake_tested':False,'limitations':['This validates archived bytes, deterministic correctness, and binding only; it does not independently authenticate CAR server provenance or platform-level isolation.','Identical original payloads cannot be distinguished by digest alone; source records and timestamps are separate identity evidence, not cryptographic seat attestations.','No model scheduling, automatic wake, or subscription billing verification.']}, sort_keys=True))
+          PY
