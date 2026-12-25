@@ -17,7 +17,8 @@
     "provenance",
     "evidence_refs",
     "limitations",
-    "content_hash"
+    "content_hash",
+    "real_execution_authorized"
   ],
   "properties": {
     "asset_id": {
@@ -101,7 +102,7 @@
         "validated_scoped",
         "virtual_eligible",
         "shadow_eligible",
-        "real_execution_eligible_reserved",
+        "real_execution_reserved_not_enabled",
         "suspended",
         "superseded",
         "revoked"
@@ -446,12 +447,16 @@
               "synthetic",
               "historical_simulation",
               "virtual_live_shadow",
-              "real_execution_reserved"
+              "real_execution_reserved_not_enabled"
             ]
           }
         }
       },
       "additionalProperties": false
+    },
+    "real_execution_authorized": {
+      "const": false,
+      "description": "Hard-coded false in contract v0.1 because current DF-FR V0.9 does not authorize live trading."
     }
   },
   "allOf": [
@@ -487,33 +492,6 @@
               "validation_record",
               "qualification_scope"
             ]
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "lifecycle_status": {
-            "const": "real_execution_eligible_reserved"
-          }
-        },
-        "required": [
-          "lifecycle_status"
-        ]
-      },
-      "then": {
-        "properties": {
-          "strategy": {
-            "properties": {
-              "qualification_scope": {
-                "not": {
-                  "contains": {
-                    "const": "real_execution_reserved"
-                  }
-                }
-              }
-            }
           }
         }
       }
