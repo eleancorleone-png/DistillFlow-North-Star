@@ -35,3 +35,42 @@
 已接通云端隔离研发环境，使用已有 ripgrep 15.2.0 从 FR048 本地保留候选中定位接续的真实效果、重复事件处理和事务边界；未启动服务器、未修改程序、未读取密码或真实授权数据。实际定位 `receive_and_index.mjs`（本地观测 SHA-256 1d62dd8821b7ca9b2a3bef66cd26fd60c20eb216874236de586a39405adf8e2b，98 行 / 9672 字节）；按 `BEGIN IMMEDIATE|COMMIT|ROLLBACK|INSERT INTO|event_id|result_sha256` 搜索，再读 53–87 行确认验签及事件绑定在事务之前、原子效果与投递记录在同一事务内、同事件与异事件同结果分别对账。该 read-only 源码核查定位了当前能力边界，不是重新运行实验。已有[FR048 独立冷审](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/9b4bff6194cddd52ba372fcfa92936fc186cb820/research/fr048-events-real-task-cold-review-20261225.json)保留实际运行结果：首次产物写入 1，重复 0，其它事件同结果 0。已读冷审未列上述本地源文件 SHA，所以不声称本地所读文件与原 runner 源精确相同。
 
 本次普通文本搜索已经足够，不安装 ast-grep 或 Serena。不能据此证明结构化检索无价值；待真实遇到跨文件符号关系或复杂语法匹配，再比较工具。下一步优先 G03：从固定实际回执形成确定性、来源绑定的验证输出，而不是重新阅读全部历史。
+## G03 真实工具回执处理的首次实际使用
+
+为当前接续选择读取必要的真实结果，而非让模型逐字段手工比较日志。使用已有编程能力、Python 标准库和三个已固定公开原件：
+- [实际四行日志](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/cbf14c79da4c5036a5f30a87fbcf87542f7ae396/research/fr048-events-real-task-run-20261225.json)，blob 7918027ba81a93e6d6035a2a480585e2e37a3ec3。
+- [独立冷审](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/9b4bff6194cddd52ba372fcfa92936fc186cb820/research/fr048-events-real-task-cold-review-20261225.json)，blob 2279dea9ae852aea5e8de3148e43727ab14fe255。
+- [导航产物](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/984e655f7ce39727082d68049881667fc510c13c/research/fr048-events-owner-research-navigation-20261225.json)，blob 4d4bf4d8347b81b34225f3d66175734ac636b423。
+
+程序提取 JSON、对照原日志两份回执与冷审、验证生产者/导航绑定、重算导航紧凑 JSON SHA-256 与字节数，并检查初次与重复效果、真实回调/外部动作和正式验收边界。实际输出：
+```json
+{
+  "status": "PASS_SCOPED_RECEIPT_PROJECTION",
+  "checks": {
+    "receipt_raw_cold_exact": true,
+    "receipt_bundle_exact": true,
+    "navigation_exact": true,
+    "producer_binding": true,
+    "scope": true,
+    "negative": true,
+    "bad_binding": true,
+    "actual_sha": true
+  },
+  "raw_log_lines": 4,
+  "artifact_hash": "21ee848d03988221276249b0ba62a2c6b60dc68881f214dac50117191c6105d5",
+  "artifact_bytes": 4259,
+  "actual_effect": {
+    "actions": 1,
+    "derived_artifacts": 1,
+    "accepted_delivery": 2
+  },
+  "native_wake": "NOT_ESTABLISHED",
+  "formal": "HOLD",
+  "cost": "UNKNOWN",
+  "cold_blob": "2279dea9ae852aea5e8de3148e43727ab14fe255",
+  "nav_blob": "4d4bf4d8347b81b34225f3d66175734ac636b423"
+}
+```
+四个内存反例（伪造真实回调、伪造正式 PASS、重复事件新增产物、错绑结果摘要）均被拒绝。来源限定：这是已有真实运行证据的再消费，不是新的独立运行或原生唤醒；不证明端到端节省时间。无需新架构，已有证据复核 Skill 和现成工具足够完成此类确定性任务。
+
+下一真实工作优先按需技能与工具发现（G05）或接续（G04，未暂停的限定路径）；依据自然需求判定，避免对 FR048 的旧验证重复派工。
