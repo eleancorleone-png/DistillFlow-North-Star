@@ -128,3 +128,12 @@
 从固定仓库读取脚本（blob 08fc1807ac4082ae10bc4f3965ae13eae6c52ae6）与技能（blob 0e2e55ecace2dbc231d68d7e04c054d2e72e07a0）；仅专属普通账户既有 Pi 项目内创建新隔离子目录，双 SHA-256 在原机核对相同。第一次 Windows/WSL 命令引号传递错误，未得到有效试点输出；改用固定脚本编码的 stdin，出现 base64 CRLF 警告但有效脚本及 Skill 双摘要一致，实际返回 OK。随后用严格限定目录的只读复跑，唯一合格隔离目录匹配，干净返回 `PORTABLE_FIXED_SOURCE_AND_NEGATIVE_OK`、退出0；正例 `verify-public-research-evidence` / 固定 SHA c5c3bf90f786fca2934ba85ce40d081209f9eda63f9060fabb25b72ffc899304 / auto_discoverable true，与云端一致，错摘要实际 exit2、SOURCE_DIGEST_MISMATCH。
 
 复用既有依赖，零新下载、零模型请求、没有额外账户/授权试验或全局修改。证明同一入口在两个实际宿主 CPU 计算环境均可运行；不等于 WSL 完整工具远程 MCP 暴露、通用 Shell、自主唤醒或端到端增益。下一项：针对 G06 已观察到的中英文工具发现差异，先核实上游分词行为并尝试双语描述，无需新排名系统。
+
+
+## G05/G06 真实工具发现缺口的最小改进（双语描述）
+
+[上游排名源码 v1.12.0](https://github.com/earendil-works/pi/blob/v1.12.0/packages/codemode/src/ranking.ts)（blob af170b8234e929d779c18521ef7c0f7095317044）证实已有 Unicode 和 Intl.Segmenter 分词；不是不支持中文，而是纯英文目录缺少相应词项。保留名字、英文说明、参数及工具权限不变，仅附加与真实工具语义一致的中文说明（read_handoff 读取北辰已保存工作交接；inspect_skill 读取固定科研证据技能元数据）。在专属 Ubuntu 既有 Pi Code Mode 1.12.0 直接运行 `searchCatalog`。
+- 两个真实工具元数据、9 个固定查询：原目录 5/9，双语 9/9。四个中文查询均从空命中变为匹配对应真实工具；两英文查询、精确工具名和两个无关查询均保持正确。
+- 这是极小、当前作者编写的同域诊断，不是盲测、通用多语基准或真实自动工具执行。不能外推为所有查询都正确。
+- 仅增加合适的双语描述/别名并保留精确名、人工语义调查回退，不新增搜索算法、不引入第二模型、不扩权。中文漏检为真实已观察的问题，限定修复可复用。无需修改 Pi 上游。
+- 下一实际任务：可靠接续线的外部任务状态与依赖管理。比较可直接使用的 taskgraph/成熟持久化工具和当前 Git/Markdown/SQLite 已有路径；只对当前真实工作状态及依赖作模型无关检查，不把任务队列当作唤醒能力，不重开已暂停鉴权路线。
