@@ -1,0 +1,27 @@
+{
+  "status": "HOLD_FIRST_NATURAL_TASK_EVENT_RUN__STAGING_TREE_SCOPE_ASSERTION",
+  "run_id": 51690603131,
+  "job_id": 159787799265,
+  "commit": "9c342ef1016d982cb81b8158528dc7b5e96b1a1d",
+  "branch": "experiment/north-star-fr048-events-once-20261225",
+  "staging_commit": "1ab2abc3360e2878715b21554415ea4dc6a5932d",
+  "run": "completed/failure",
+  "actual": "Standard runner Node24 selection success, all ten fixed-file SHA256 checks 'OK', tree validation STAGING_EXACT_TREE_NO_WORKFLOWS failed. Official npm install and genuine M11 producer/signature/receiver were skipped. No event sent or artifact generated.",
+  "exact_log_lines": [
+    "2026-12-25T00:01:44.1886248Z package.json: OK",
+    "2026-12-25T00:01:44.1886603Z package-lock.json: OK",
+    "2026-12-25T00:01:44.1887046Z signer/LICENSE: OK",
+    "2026-12-25T00:01:44.1887367Z signer/standardwebhooks/__init__.py: OK",
+    "2026-12-25T00:01:44.1887758Z signer/standardwebhooks/webhooks.py: OK",
+    "2026-12-25T00:01:44.1888207Z project-extension-v2.py: OK",
+    "2026-12-25T00:01:44.1888637Z produce_and_sign.py: OK",
+    "2026-12-25T00:01:44.1888879Z receive_and_index.mjs: OK",
+    "2026-12-25T00:01:44.1889113Z validate_binding.py: OK",
+    "2026-12-25T00:01:44.1889347Z short_receipt.py: OK",
+    "2026-12-25T00:01:44.3083474Z Traceback (most recent call last):",
+    "2026-12-25T00:01:44.3121419Z AssertionError: STAGING_EXACT_TREE_NO_WORKFLOWS",
+    "2026-12-25T00:01:44.3224435Z ##[error]Process completed with exit code 1."
+  ],
+  "independent_local_diagnostic": "In an unrelated tiny synthetic Git repo, git ls-tree -r HEAD from a subdirectory returns subtree-only relative paths; git ls-tree --full-tree -r HEAD returns all repo-root paths. The original verifier ran cwd=run subdirectory. This explains the observed assertion shape; confirm corrected actual runner, don't lower scope checks.",
+  "next": "New isolated branch with the same fixed source and one corrected --full-tree check; no modification of old branch or prior evidence. No original machine, no real data/credential, no extra paid runner."
+}
