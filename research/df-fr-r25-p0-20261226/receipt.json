@@ -1,0 +1,194 @@
+{
+  "id": "DF-FR-V0.9-R25-P0",
+  "status": "PASS_SCOPED_SYNTHETIC_FIXED_FIXTURE_ONLY",
+  "formal_acceptance": "NOT_RUN",
+  "production_integration": "NOT_RUN",
+  "real_execution_authorized": false,
+  "authority": "simulated, single frozen cash control, no external identities or general approvals",
+  "frozen_commit": "6411003292a7b8ec74d609776f42c1af4369a024",
+  "runner_commit": "02a0c45b12abe2c1f05cf5228f137444e5a051aa",
+  "replay_commit": "e14ed7b1efb1028fee448fdea2463bf64e1f21ca",
+  "frozen_suite": {
+    "FR047": {
+      "duplicate_payload": {
+        "binding": "REJECT",
+        "totals_equal": false
+      },
+      "swap": {
+        "binding": "REJECT",
+        "totals_equal": true
+      }
+    },
+    "FR050": {
+      "conflicts": 10,
+      "hold_postings": 0,
+      "holds": {
+        "conflicting_rate": "RATE_CONFLICT",
+        "future_index": "BAD_PRICE_OBSERVATION",
+        "future_rate": "MISSING_BAD_OR_FUTURE_RATE",
+        "missing_index": "MISSING_BAD_OR_STALE_BOUNDARY_PRICE",
+        "missing_mark": "MISSING_BAD_OR_STALE_BOUNDARY_PRICE",
+        "missing_rate": "MISSING_BAD_OR_FUTURE_RATE"
+      },
+      "posted_micros": [
+        -54000,
+        54000,
+        54000,
+        -54000,
+        -54000
+      ],
+      "retries": 5,
+      "wallets_checked": 11
+    },
+    "FR051": {
+      "controls": 11,
+      "duplicate_id": "REJECT",
+      "points": 18876,
+      "spot_accounts": 156,
+      "swapped": "REJECT"
+    },
+    "approved_sha256": "a6fe66129b23a5e3e0a9e658d16e3ef30cac798392c925614c58675f7a74eda9",
+    "assets": {
+      "no_eligible": "ABSTAIN",
+      "reasons": {
+        "bad_date": "TIME",
+        "bad_hash": "HASH",
+        "before": "WINDOW",
+        "bool_cap": "CAPACITY",
+        "cash": "ALLOW_CASH",
+        "empty": "EVIDENCE",
+        "expired": "WINDOW",
+        "extra": "STRUCTURE",
+        "fast": "FREQUENCY",
+        "fast_actual": "CADENCE",
+        "future": "FUTURE",
+        "high": "CAPACITY",
+        "invalid_day": "TIME",
+        "live": "LIVE",
+        "low": "CAPACITY",
+        "market": "SCOPE",
+        "max": "ALLOW_CASH",
+        "min": "ALLOW_CASH",
+        "missing_cost": "CONTRACT",
+        "missing_risk": "CONTRACT",
+        "no_zone": "TIME",
+        "project": "SCOPE",
+        "r25_empty": "STATUS",
+        "review": "REVIEW",
+        "shadow": "SCOPE",
+        "start": "ALLOW_CASH",
+        "substitute": "UNBOUND",
+        "swapped": "EVIDENCE",
+        "wrong_venue": "SCOPE"
+      },
+      "schema_only": {
+        "bad_date": true,
+        "cash": true,
+        "fast": false,
+        "live": false,
+        "r25_empty": true
+      },
+      "wire": [
+        "WIRE",
+        "WIRE",
+        "WIRE"
+      ]
+    },
+    "freeze": "7195e995bdff4690116e8025e9a507c9b94d694532985fd60acccaff1de78bf9",
+    "jsonschema": "4.26.0",
+    "python": "3.12.16",
+    "revoke": {
+      "reopen": [
+        "STALE",
+        "REVOKED",
+        "BROKEN",
+        "BROKEN"
+      ],
+      "revoked_effects": 0
+    },
+    "scope": "SYNTHETIC_ONLY",
+    "sqlite": "3.55.0"
+  },
+  "comparison": {
+    "frozen_vectors": 29,
+    "qualified_cash_contexts": 4,
+    "rejected": 25,
+    "initial_and_revised_frozen_stdout_equal": true,
+    "initial_probe_sha256": "8b97eca21561474b550fc0c88b8cda22bf3be53a4a0641be950eb7f2de215442",
+    "revised_probe_sha256": "5ce76537ebbfa4262b7ab903d0edbc3ae81a0b79807c8b43e0c8ba4a3f98247f",
+    "challenge_script_sha256": "9afdc5a16067d84d97f43a17865683f4556ca6ff184384bb3fe0ec20b2c288a6",
+    "probe_stdout_sha256": "770809cffb428c2c44bc04b0fbe0b368799c320c33e79e5785b1fd5b7352537b",
+    "challenge_stdout_sha256": "d60dfd1ce69754c69ec605f36eea12b4d698f000309e507be35be9337778352b",
+    "fresh_checkout_by_blob": true
+  },
+  "post_freeze_failures_before_correction": {
+    "bare_hold": "POSTED",
+    "counts": [
+      2,
+      2
+    ],
+    "epoch": [
+      "ALLOW_CASH",
+      "ALLOW_CASH"
+    ],
+    "forged_first": "POSTED",
+    "wallet_changes": 2
+  },
+  "post_freeze_after_correction": {
+    "compressed_and_raw_verified": [
+      "FR049",
+      "FR051"
+    ],
+    "direct": {
+      "bare_hold": "INELIGIBLE",
+      "counts": [
+        0,
+        0
+      ],
+      "epoch": [
+        "BAD_EPOCH",
+        "BAD_EPOCH"
+      ],
+      "forged_first": "CONFLICT",
+      "wallet_changes": 0
+    },
+    "posthoc": {
+      "provenance.entities.0.immutable_ref": {
+        "python_equal": false,
+        "reason": "EVIDENCE",
+        "schema_valid": true
+      },
+      "strategy.execution_model_refs.impact": {
+        "python_equal": false,
+        "reason": "CONTRACT",
+        "schema_valid": true
+      },
+      "strategy.qualification_scope": {
+        "python_equal": false,
+        "reason": "SCOPE",
+        "schema_valid": true
+      },
+      "strategy.risk_contract.max_exposure": {
+        "python_equal": true,
+        "reason": "UNBOUND",
+        "schema_valid": true
+      },
+      "strategy.validation_record.review": {
+        "python_equal": false,
+        "reason": "REVIEW",
+        "schema_valid": true
+      },
+      "validity_scope.valid_until": {
+        "python_equal": false,
+        "reason": "SCOPE",
+        "schema_valid": true
+      }
+    }
+  },
+  "initial_to_revised_unified_diff": "--- initial.py\n+++ probe.py\n@@ -222,6 +222,8 @@\n     with db:\n         db.execute(\"BEGIN IMMEDIATE\")\n         current, denied = db.execute(\"SELECT epoch,denied FROM authority\").fetchone()\n+        if type(epoch) is not int or epoch < 1 or type(current) is not int:\n+            return \"BAD_EPOCH\"\n         if current != epoch:\n             return \"STALE\"\n         decision = qualify(raw, ctx)\n@@ -259,10 +261,39 @@\n     return dict(reopen=results, revoked_effects=0)\n \n \n+def expected_post(account):\n+    # Closed replay allowlist derived from the pinned oracle log, never from the caller.\n+    if type(account) is not int or not 0 <= account < len(plan[\"expected_holds\"]):\n+        return None\n+    if plan[\"expected_holds\"][account] is not None:\n+        return None\n+    source = inputs[\"cases\"]\n+    check(sha(source) == plan[\"inputs\"][\"cases\"][\"sha256\"], \"posting source\")\n+    record = json.loads(source.splitlines()[account])\n+    t = record[\"actual\"]\n+    if t[\"hold\"] is not None or len(t[\"funding_events\"]) != 1:\n+        return None\n+    event = t[\"funding_events\"][0]\n+    if event[\"ack\"] is not True or event[\"offset\"] != 180:\n+        return None\n+    micros = D(event[\"value\"]) * 10**6\n+    check(micros == int(micros), \"posting precision\")\n+    return canonical(dict(micros=int(micros),source=sha(source),row=account,record=sha(canonical(record))))\n+\n+\n def post(db, account, payload):\n-    # Only the first five frozen accounts get a validated posting request.\n+    expected = expected_post(account)\n+    if expected is None:\n+        return \"INELIGIBLE\"\n+    if type(payload) is not dict or type(payload.get(\"micros\")) is not int:\n+        return \"INVALID\"\n+    try:\n+        data = canonical(payload)\n+    except (ValueError, TypeError):\n+        return \"INVALID\"\n+    if data != expected:\n+        return \"CONFLICT\"\n     key = canonical([\"DF-FR\",\"FR050\",account,\"SIM\",\"SYN-PERP\",\"one-way\",180,\"funding\"])\n-    data = canonical(payload)\n     with db:\n         db.execute(\"BEGIN IMMEDIATE\")\n         old = db.execute(\"SELECT data FROM effect WHERE k=?\", (key,)).fetchone()\n",
+  "independent_review": {
+    "recomputed": "9 source pins, 29 vectors, FR044/047, 049/051 case map, funding flows and balances. Repeated final probe twice and directly challenged the fix.",
+    "boundary": "Reviewer used same host. No custody or operational acceptance. No native engine replay.",
+    "direct_controls": "Invalid epochs, six held accounts, out-of-range and noninteger accounts, incorrect source/record/row/amount, exact retry."
+  }
+}
