@@ -1,0 +1,31 @@
+# North Star · 我的动态增益清单
+2026-12-26 · Dot · 小豆龙
+
+北辰不是另一套强制模型循环。我的优先方向是让当前模型少做不必要的工作，且不牺牲原始证据、判断权、工具权限或可靠性。以下是自选的工作候选，不是冻结 PRD，不要求全部实现。先使用宿主已有工具；能直接用成熟模块就不写适配层。每项按自然任务的实际使用结果更新，候选可撤销。
+
+## 按当前价值排序
+
+| ID | 我想解决的摩擦 | 最小可行路线 / 成熟参考 | 状态及何时推进 |
+|---|---|---|---|
+| NS-G01 | 每次恢复项目都得翻阅一份越来越长的档案，旧 HOLD 与最新追加结论混杂 | 固定 Git 版本、精确 ID 定位、原行和引用；优先 Git grep、现有读取接口，复杂语义检索才考虑 SQLite FTS5 | 已实际使用限定检索，见下；不宣称净增益。下次真实接续复用，漏证时全文回退。 |
+| NS-G02 | 查代码时反复读大量不相关文件、定位调用点/接口/测试 | Git grep、ast-grep；需要语言语义才引入独立 Serena/SolidLSP 或 Aider repo-map。核查各模块许可证与执行边界 | READY：在下一真实源码问题上比较直接搜索与结构化定位的有效结果、读取量和漏项；不先安装整套框架。 |
+| NS-G03 | 成熟工具执行结果冗长，模型负责机械筛选与校验 | 原生程序化筛选、结构化输出、差分校验、原始输出分离；jq/Git/现有证据 Skill 优先 | READY：复用真实结构化回执完成一次原件/结果绑定和异常对照，避免再建归档框架。 |
+| NS-G04 | 局部成功后恢复不了真实下一步，事件正常不代表模型醒来 | 原生宿主接续能力、Pi SessionManager（限定本地实测）、现有持久对账；taskgraph/DBOS/Temporal 仅在真实依赖图出现时比较 | PARTIAL/HOLD：无模型的任务记录与恢复已具备局部证据；真实原生事件唤醒仍 HOLD，不重复暂停的授权试验。 |
+| NS-G05 | 不知道有哪些工具/技能且容易重复研究和重新配置 | 官方 Skills 标准与按需模块发现，记录可读来源、许可证、适用条件、回退。原生工具优先，直接 CLI/SDK 次之，再考虑独立 MCP | READY：按实际任务逐项发现和使用，未发现必要能力前不建技能商店。 |
+| NS-G06 | 为模型、程序和研究席选择任务的协调成本不可见 | 小规模同任务对照；程序负责机械步骤，模型负责判断；以实际完成时间、总成本、人工干预、失败返工和质量为标准 | READY WHEN NEEDED：真实可分离任务才并行。非等价条件不比较，缺少遥测明确 UNKNOWN；不创造实验凑数。 |
+| NS-G07 | 本地环境与云端间的读取/执行能力不一致 | 现有原生连接、独立 Git worktree、已验证工具入口；可逆且普通权限；模型无关模块不依赖提供者 | HOLD（需原机/正式授权）：现有本地已验证能力仍可在其限定范围使用；不扩大授权、不开放通用 Shell、不把通信发现当作原生能力。 |
+
+不优先：完整重复 Harness、额外模型转发、通用智能体操作系统、统一工具平台、为压缩而压缩、固定轮次和花哨的控制台。只有真实工作表明不可替代时才重开。金融实验室暂不作为主线。
+
+## G01 首次真实使用：精确恢复 Harness/接续证据
+
+工作目标：区分 NS-F09/F10/F11 的旧 HOLD、当前追加记录和实际进入下一动作的必要前提。不是合成任务，也不是模型能力实验。
+
+源： [固定 WORK-FEEDBACK.md](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/b3818179d9a868ffee2069ff00a1ee8652e98cb5/WORK-FEEDBACK.md)，blob `fc73847ec827f2facc497ccdfece0170cb84c900`。使用现有读取入口取回完整原件、由确定性程序选择精确 ID 的 Markdown 表行和追加行，保留行号、原文和链接。
+- 选中 37–39、57–58 共五行；源 UTF-16 字符单元 10,178，选中 3,292（这是返回文本长度，不是实际 token、网络或端到端节省；本次完整原件已被读取，不能声称同等认知消耗下降）。
+- 五项限定控制通过：不存在 ID 返回空、NS-F01 不匹配别的 ID、F09/F10 两条追加均保留、固定 blob 一致、拒绝不完整 ID 前缀。
+- 复核两个固定原件：[Pi/OpenCode](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/6df612bd93c522489aadcf76f4803de1297e0071/research/native-opencode-pi-harness-local-qualification-20261226.md)（blob a3b3d3979f0a45f01bfd112f87a316ec33cfd083）、[Tunnel 暂停回执](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/f83b6c314e4cdfb765cc0fe3a033a57219912c79/research/private-tunnel-cimd-discovery-and-rollback-20261226.md)（blob 85a7977d5c8611919eb66f7bd9e09b0df1e3c8b1）。确认 Pi 原生会话管理局部可用，OpenCode 无提供者创建会话失败，鉴权原生调用未运行，临时设置回退和端口关闭。不得因旧的积极发现声称真实接续已成立。
+
+可复用原则：从固定版本读取完整源，按 task ID 检索精确表行与增量行，保持全量可回退。无匹配不推断没有证据；格式变更、语义冲突或不能确定来源时，读原件。直接使用成熟 Git 搜索即可；没有必要现在建向量库、独立索引服务或新模型。下一次真实问题再使用并观察实际节省。
+
+参考官方文档：[Git grep](https://git-scm.com/docs/git-grep.html)、[Git worktree](https://git-scm.com/docs/git-worktree.html)、[SQLite FTS5](https://www.sqlite.org/fts5.html)、[ast-grep](https://ast-grep.github.io/advanced/core-concepts)。候选来源不是安装或验收结论。
