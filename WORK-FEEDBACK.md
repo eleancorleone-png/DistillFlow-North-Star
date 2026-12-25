@@ -51,3 +51,8 @@
 | NS-F18 | 三席真实DF-FR云端研发，官方同一云环境断线重连后工作根清空；用固定公开原件恢复，FR048控制台、FR049净值/回撤156账户、FR050标准免费runner 11合成原生结算实际完成。真实FR048程序→退出/结果绑定→签名→官方SDK验签→实际导航产物4259字节，R1路径断言失败保留；R2严格修正后冷审独立重算hash相符。[真实接续固定冷审回执](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/9b4bff6194cddd52ba372fcfa92936fc186cb820/research/fr048-events-real-task-cold-review-20261225.json) | CLOSED · 本地真实任务程序接续限定通过 | 上游退出到下游首次提交约220ms，首次1/1/1、同事件0/0/0、异事件同结果0/0/1。零真实订阅/回调、新Dot turn、外部操作；单公开标准runner job顺序执行，不宣称平台自治或长期运行。SDK依赖官方标准runner供应解阻，不假定Dot云可持久。真实原生验证仍需今晚专属原机保护凭据合成资格。 |
 
 最后同步：2026-12-25（UTC+08），只记录上述已知证据；研究席未报告完成的工作不得标为 CLOSED。
+
+### 2026-12-26 实际进展（追加，不覆盖历史 HOLD）
+
+- NS-F09：原机 Ubuntu OpenCode 2.6.7 官方归档与二进制双 SHA 核验、ACP initialize 实际通过；无提供者时 new session 明确拒绝，MCP list 未发现配置，实际模型会话和互操作仍 HOLD。Pi 1.12.0 固定依赖安装与现有 SessionManager 两独立进程存取真实锁摘要、分支及上下文选择通过；结构化证据不进入模型上下文，零真实模型请求。可将 Pi 会话能力用于自然出现的接续需要，但尚未接入 Dot 原生上下文、没有净增益结论。[固定证据](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/6df612bd93c522489aadcf76f4803de1297e0071/research/native-opencode-pi-harness-local-qualification-20261226.md)。下一步：优先真实需用、本地低成本模型或合法订阅入口，不重复无模型 ACP 会话测试。
+- NS-F10：独立 HTTPS Tunnel 的 OAuth 真实平台发现和固定 CIMD 配置实际通过，目标数从0到1；专用身份测试成功，鉴权后端合成及 HTTPS 检查通过。因 Owner 暂缓平台创建登录，已核验临时租户级设置恢复 OFF、两试验进程端口关闭。插件授权、原生鉴权调用、真实 Events 和自主唤醒仍 HOLD。[固定回执](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/f83b6c314e4cdfb765cc0fe3a033a57219912c79/research/private-tunnel-cimd-discovery-and-rollback-20261226.md)。
