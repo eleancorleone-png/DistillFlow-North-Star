@@ -1,0 +1,728 @@
+{
+  "id": "DF-FR-V0.9-R25",
+  "date": "2026-12-26",
+  "status": "RESEARCH_COMPLETE__FORMAL_ACCEPTANCE_NOT_RUN",
+  "real_execution_authorized": false,
+  "real_market_qualification": "HOLD",
+  "source_repositories": {
+    "research": "eleancorleone-png/DistillFlow-North-Star",
+    "engineering": "eleancorleone-png/DistillFlow"
+  },
+  "research": [
+    {
+      "round": "R01",
+      "path": "research/df-fr-r01-binance-data-coverage-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "55d0f7cd7e7bacdec241177e7579f7dc98e261c6"
+    },
+    {
+      "round": "R02",
+      "path": "research/df-fr-r02-simulation-engines-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "cf0bcb3f8744fc33b1af8f6f103d4d69395f9466"
+    },
+    {
+      "round": "R03",
+      "path": "research/df-fr-r03-perpetual-accounting-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "406926fca6db05cce9e3cd30ec8988e8b0b640c7"
+    },
+    {
+      "round": "R04",
+      "path": "research/df-fr-r04-liquidity-impact-capacity-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "741a53d8e47693cdfd2c23a5c694581f40518984"
+    },
+    {
+      "round": "R05",
+      "path": "research/df-fr-r05-synthetic-markets-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "c73b74457ddd3437c36d78bc7d516d8930a0c3ba"
+    },
+    {
+      "round": "R06",
+      "path": "research/df-fr-r06-synthetic-real-validation-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "947f7060fcd2fd7c6383caac579c2590ef66e0d9"
+    },
+    {
+      "round": "R07",
+      "path": "research/df-fr-r07-parallel-simulation-efficiency-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "bdf8b2b4ab438a5fd23643df542f5e56deea7ab3"
+    },
+    {
+      "round": "R08",
+      "path": "research/df-fr-r08-market-regime-discovery-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "95390f324622fa36d6fb934678eda9836b38c91f"
+    },
+    {
+      "round": "R09",
+      "path": "research/df-fr-r09-market-experience-retrieval-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "2c6b6f11bea7b33c29e9ec29afd87907ee097bd0"
+    },
+    {
+      "round": "R10",
+      "path": "research/df-fr-r10-dynamic-strategy-selection-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "f87b87aef133ea11199f4c6f2a2f7b9381c00b00"
+    },
+    {
+      "round": "R11",
+      "path": "research/df-fr-r11-market-strategy-coevolution-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "ef002ad1f96711d7c5e9ef14998e85c27d735e0f"
+    },
+    {
+      "round": "R12",
+      "path": "research/df-fr-r12-symbolic-strategy-discovery-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "7051d2ae2441c820aca1f555f7d50e431088772b"
+    },
+    {
+      "round": "R13",
+      "path": "research/df-fr-r13-quality-diversity-financial-niches-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "473d7c10fcbd1cd52d1cdccd78ad468aa8e4d403"
+    },
+    {
+      "round": "R14",
+      "path": "research/df-fr-r14-capital-capacity-clam-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "4448275b2ce2dba53747d53ee28b551aad8cf201"
+    },
+    {
+      "round": "R15",
+      "path": "research/df-fr-r15-complementarity-joint-risk-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "753aec4d42965a3395dd0fdc523f05b453f184c0"
+    },
+    {
+      "round": "R16",
+      "path": "research/df-fr-r16-unified-suitability-surrogate-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "e6578b78f8f028fb18850fe533ea2825d1b2d82b"
+    },
+    {
+      "round": "R17",
+      "path": "research/df-fr-r17-active-research-resource-allocation-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "ff930866bca52462265afe8dcb1aaa7eef90947a"
+    },
+    {
+      "round": "R18",
+      "path": "research/df-fr-r18-scientific-discovery-causal-inference-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "95665b3b61949494813e626bf7d34fe8f6c09b66"
+    },
+    {
+      "round": "R19",
+      "path": "research/df-fr-r19-backtest-overfitting-multiple-testing-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "b2bad113400bcf2d45f173a6efb780c380f48ea7"
+    },
+    {
+      "round": "R20",
+      "path": "research/df-fr-r20-extreme-market-adversarial-stress-testing-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "f30c5ca07c59729c8539dce346a4712e406b2c53"
+    },
+    {
+      "round": "R21",
+      "path": "research/df-fr-r21-readonly-shadow-feedback-sim-to-real-calibration-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "253ccb6561e60c98e7ff13ba8d72c39419267e24"
+    },
+    {
+      "round": "R22",
+      "path": "research/df-fr-r22-zero-llm-autonomous-research-orchestration-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "8b2318cd34d3211cc85ecbd6eae7dfa256779012"
+    },
+    {
+      "round": "R23",
+      "path": "research/df-fr-r23-scientific-knowledge-assets-research-to-execution-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "a6d65d43b961f5d97b129fa478ea3d210b639bec"
+    },
+    {
+      "round": "R23-R2",
+      "path": "research/df-fr-r23-r2-research-compiler-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "57bca35bf3a17ad37723f2eb65fafb03109e7709"
+    },
+    {
+      "round": "R24",
+      "path": "research/df-fr-r24-console-experiment-management-20261226.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "2da754cf4f86199a6e15c1df04db0054eaada4c1"
+    },
+    {
+      "round": "R26",
+      "path": "research/df-fr-r26-zero-maker-fee-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "afba93d0132d294736ea21cfc213387221b8552a"
+    }
+  ],
+  "context": [
+    {
+      "path": "research/df-fr-v09-strategic-research-index-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "fdefe448795568a5005e86a99464c817f5bb3c36"
+    },
+    {
+      "path": "research/df-fr-r26-zero-maker-fee-research-addendum-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "9a0a67ba4f423e4c424b4545f3a47ff9eb778c91"
+    },
+    {
+      "path": "research/df-fr-zero-llm-runtime-scientific-discovery-coverage-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "68263ec86c6077d3626c5897aaeb7b27ee90adfe"
+    },
+    {
+      "path": "research/df-fr-open-source-market-strategy-fidelity-20261225.md",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "e099c28a458e0812a94cf8c5730472307c07fc8f"
+    }
+  ],
+  "engineering": {
+    "prd": {
+      "path": "vision/prd/DF-FR-PRD-V0.9-BINANCE-FIRST-DYNAMIC-BASELINE.md",
+      "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+      "git_blob": "9a113e35916db72d16422aa2300cc185523f16c5"
+    },
+    "unamended_snapshot": {
+      "path": "vision/prd/DF-FR-PRD-V0.9-BINANCE-FIRST-DYNAMIC-BASELINE.md",
+      "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+      "git_blob": "9d2475ade963b2ba8cd8c37c0df613041b6035a9"
+    },
+    "receipts": [
+      {
+        "path": "research/financial-lab/DF-FR-001-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "747b3cbb9b36d3bf1d419dcf46ef3bf8f874d231",
+        "recorded_status": "A_HOLD_B_GO_NARROW"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-002-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "24b1fdd2a6143138b8df0499deb63313fbfdd403",
+        "recorded_status": "A_HOLD_B_NEGATIVE_VENUE_DIFFERENCE_VERIFIED_SCOPED"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-003-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "d08f26bea871ac28b33031e52c94bf9afab175e9",
+        "recorded_status": "GO_SCOPED_SYNTHETIC_ORACLE_MODULE_REAL_MARKET_HOLD"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-004-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "49203e094b2cefdf8b8d97f73ad877882d8e3487",
+        "recorded_status": "GO_SCOPED_SYNTHETIC_L2_IOC_FEES_COSTS"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-005-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "58d5d4e85795725cabcfbf713ecb4aabe5f5f40c",
+        "recorded_status": "GO_SCOPED_SYNTHETIC_BATCH_NEGATIVE_SPEEDUP"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-006-A-binance-source-qualification.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "8435c7e7bf9009615c3fc205e0ac03aaefe4374e",
+        "recorded_status": "TECHNICAL_CANDIDATE_GO_PURPOSE_PERMISSION_CONFIRMED_RAW_AND_INDEX_HOLD"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-006-B-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "d93672629259bb609f708ede4a520f3f74923319",
+        "recorded_status": "GO_SCOPED_WITH_RECORDED_PROTOCOL_DEVIATION"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-007-DF-COMB-042-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "45f502ef3d0528cd7aa36a1781d9cd420de7dc05",
+        "recorded_status": "GO_STATIC_EVIDENCE_PROJECTION_UI_RENDER_HOLD"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-007-browser-unblock-A-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "384ccc05c9243dd49364201a130a865182ce267e",
+        "recorded_status": "HOLD_CHROMIUM_SANDBOX"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-007-browser-unblock-B-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "1f343a02ee3802a4346dfff6a7078190135ec91b",
+        "recorded_status": "PASS_SCOPED_NATIVE_BROWSER_TWO_SIMULATED_VIEWPORTS"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-008-B-preparation-access-hold.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "128af8c80394213da23ef892cae36b65bc2f0b69",
+        "recorded_status": "HOLD_PUBLIC_FILE_HEAD_FORBIDDEN_NO_RAW"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-009-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "81073e22997444b02591852a0345c4e387553773",
+        "recorded_status": "GO_SCOPED_SPOT_REST_ARCHIVE_HOLD"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-010-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "2c511004673d20b8db2c8c700b8a74c0fccd42ed",
+        "recorded_status": "GO_PLAN_ONLY_DIRECT_UPSTREAM_REUSE"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-011-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "0a7066c108326089a4ad60fe81ac233ac1d2c90d",
+        "recorded_status": "PASS_SPOT_REST_BOUNDED_STREAM_1001"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-012-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "9c75b27b005eae94c5e49f55a9d95853cfaa2b39",
+        "recorded_status": "PASS_SCOPED_SYNTHETIC_SQLITE"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-013-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "5544a1cbcccf0d6de149b7a06e1baea9d6e7503f",
+        "recorded_status": "PASS_SYNTHETIC_STORE_TO_NATIVE_BAR_OBSERVATION_ONLY"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-014-DF-COMB-043-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "e1d260d39e4bc80ffa58339e9df7518a4d3ec0f8",
+        "recorded_status": "PASS_SCOPED_FIXED_SNAPSHOT"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-015-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "637dcb265aebef47f6544f32177e66dafd8eab90",
+        "recorded_status": "PASS_SCOPED_TYPED_GENERATION_AND_LINEAGE_DYNAMIC_BEHAVIOR_HOLD"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-016-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "eb7fa2cbb6d6bb3eaf4b6a98910de0bc90759475",
+        "recorded_status": "PASS_SCOPED_SYNTHETIC_DYNAMIC_RESPONSE_DIAGNOSTIC_ONLY"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-017-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "7faa75943fe113300ac8f2fb95bffd5f1a7a755b",
+        "recorded_status": "PASS_SCOPED_SYNTHETIC_INTENT_AND_SEPARATE_NATIVE_SPOT_CASH_SMOKE"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-018-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "98b311047fc099ab955766c20e511cdc95106c6c",
+        "recorded_status": "PASS_SCOPED_SYNTHETIC_NATIVE_CANDIDATE_CHAIN"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-019-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "cb507232cb6451d82bd7f957daab53fca740da8a",
+        "recorded_status": "PASS_SCOPED_FIRST_INTEGRATED_SYNTHETIC_LAB_CANDIDATE"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-020-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "8e1d39f6547a3cdf8648ad6db882113e531bd9fe",
+        "recorded_status": "PASS_SCOPED_SYNTHETIC_DAILY_ARCHIVE_IMPORT_REAL_LOCKED"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-021-DF-COMB-045-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "7fe8674a23da9479a0f1f63d3cb21cf5be1d0cfb",
+        "recorded_status": "PASS_PERSISTENT_SYNTHETIC_RISK_WORKER_EQUIVALENCE"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-022-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "dcc66ebc3b292fcdc1288ebfe20fccf2fbe2e78f",
+        "recorded_status": "PASS_SCOPED_INTEGRATED_SYNTHETIC_LAB_FAST_DEFAULT"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-023-A-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "a8a69553b8527e35818ba7fb01f87b18a5886b9d",
+        "recorded_status": "PASS_SCOPED_VECTOR_SCREENING_6_2M_CANDIDATE_INDEX_POINTS"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-023-B-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "c772d101db1ab482c147fe5d186e497a55165891",
+        "recorded_status": "HOLD_WINDOWS_ORDINARY_BOOTSTRAP_UNKNOWN"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-024-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "8ec707b3a75520e369bcd690c732a7340b5e76be",
+        "recorded_status": "HOLD_WINDOWS_SYNTHETIC_IMPORT; GO_STAGED_DIAGNOSIS"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-025-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "581226e3e80670b6f029ae39477b2219f72d302b",
+        "recorded_status": "PASS_SYNTHETIC_MULTI_CAPITAL_SPOT_CAPACITY_COMPARISON_SCOPED"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-026-DF-COMB-046-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "61c852503dec9120ae1e349268bb40f236237215",
+        "recorded_status": "PASS_SCOPED_COMPONENT__HOLD_WORKFLOW_TERMINAL"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-027-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "6d00ef5ebf03c37f97c5928f850cb2c29e177fcb",
+        "recorded_status": "PASS_SCOPED_TERMINAL_CONTRACT"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-028-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "f50819b2dbdb45a70a80efa6a48953628b67f550",
+        "recorded_status": "PASS_CODE_ONLY_SYNTHETIC_CORE__HOLD_ORIGINAL_BINDING_AND_PERSISTENCE"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-029-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "27b3d9a4d277e2e296f6408babc79714994af411",
+        "recorded_status": "HOLD_HOST"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-030-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "5189ff151a388033c779590a12a6f0eecac98732",
+        "recorded_status": "HOLD_PARTIAL"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-031-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "357685ac9a3a4022d9102e79ba8031b9fb614be6",
+        "recorded_status": "GO_DIAGNOSTIC_ONLY__ARENA_HOLD"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-032-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "16563e321077adb88fc7b936291dc22ae36830c8",
+        "recorded_status": "PASS_SCOPED_SYNTHETIC_NATIVE_ARENA"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-033-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "6ee57f1855eff1bd772b3d403c0b931e155fa0dd",
+        "recorded_status": "PASS_SCOPED_SYNTHETIC_ARENA_LAB_RUN"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-034-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "89e57bace661709a8eecc69e27d2766040827fb9",
+        "recorded_status": "PASS_SCOPED_EVOLUTION_MECHANISM_NEGATIVE_OR_NEUTRAL_HELDOUT"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-035-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "3eb16387a65b672e45151460b010a1ee7583596b",
+        "recorded_status": "PASS_SCOPED_EVOLUTION_NATIVE_ARENA"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-036-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "945698a6f038f690a1a5dfb45ab86a3f3e910b83",
+        "recorded_status": "HOLD_NATIVE_OBSERVATION_UNKNOWN"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-037-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "c1b3749a13476213b684e76aca6f81b5c037fc74",
+        "recorded_status": "PASS_SCOPED_OWNER_PRIVATE_STATIC_CONSOLE"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-038-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "9e9ad0cc000c9f6f05e02ee8a6c521a238a7b0df",
+        "recorded_status": "HOLD_TRANSPORT_PIN_UNKNOWN"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-039-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "e5deed81b4ece70ff42b7133c1c3abb0a0048a9a",
+        "recorded_status": "PASS_SCOPED_DIAGNOSTIC_TRANSPORT__HOLD_NATIVE_QUERY"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-040-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "ee9f76d1d9bfac533553093d7af2c546a0c62e6c",
+        "recorded_status": "PASS_ONE_BOUNDED_SYNTHETIC_CAPACITY_OBSERVATION"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-041-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "12c4e3e1752e407253c2b64199490f57ef10cbad",
+        "recorded_status": "PASS_SCOPED_CLOUD_SYNTHETIC_PREPARATION__HOLD_FILTERED_AND_ORIGINAL"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-042-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "74da61bef1201d642d95e45dac75c89b2b88d8ed",
+        "recorded_status": "HOLD_ORIGINAL_EXECUTION_CONTEXT__FAIL_CLOSED_ACTUAL_DENIAL"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-043-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "da9c4fec20c894fcab31b58686c50be70b5608cb",
+        "recorded_status": "PASS_SCOPED_SYNTHETIC_DIAGNOSTIC_AND_STRUCTURAL_VALIDATION_CANDIDATE"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-044-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "e7697d915bbaa3f2701ac75003f0bd783695add8",
+        "recorded_status": "PASS_SCOPED_CLOUD_CASE_LEVEL_ATOMIC_RECOVERY"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-045-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "9547ef0aab8429e785f0fc1ed2dde098b5eaf24f",
+        "recorded_status": "PASS_SCOPED_CLOUD_HOTSPOT_DIAGNOSTIC_ONLY"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-046-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "6ad09a187a1bd403dc9ced2ad8088229e70d9046",
+        "recorded_status": "PASS_SCOPED_EQUIVALENCE__NO_STABLE_PERFORMANCE_BENEFIT__DO_NOT_ADOPT"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-047-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "c52df26fa9d1a32d30ae23f2140e380b87d78339",
+        "recorded_status": "PASS_COUNTEREXAMPLE_CONFIRMATION__STRUCTURAL_VERIFIER_NOT_INPUT_OUTPUT_AUTHENTICITY"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-048-receipt.json",
+        "commit": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+        "git_blob": "f3d4ae68860a2440522d1cc043b1a9c1a3b2f516",
+        "recorded_status": "PASS_SCOPED_LOCAL_STATIC_PROJECTION_AND_REUSED_MOCK_DOM__M11_FORMAL_HOLD"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-049-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "00827c2a39559724267e44a0df40b8b1a8e41ef9",
+        "recorded_status": "PASS_SCOPED_SYNTHETIC_MARKED_EQUITY__FORMAL_M9_HOLD"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-050-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "a2be7a58f365f4118e61ec25ecc5ffa0095e4e1c",
+        "recorded_status": "PASS_SCOPED_SYNTHETIC_M1_M4_NATIVE_REPLAY_ONLY__REAL_MARKET_M4_HOLD"
+      },
+      {
+        "path": "research/financial-lab/DF-FR-051-receipt.json",
+        "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+        "git_blob": "9fcb5458e2790ef6e6a26c1a795138486e65a7ef",
+        "recorded_status": "PASS_SCOPED_M11_LOCAL_M9_M4_SOURCE_JOIN_AND_MOCK_DOM__FORMAL_HOLD"
+      }
+    ],
+    "workflow": {
+      "path": ".github/workflows/fr-funding-native-integration.yml",
+      "commit": "4926260f9b86a28b793ed42fbb4d63b2cda2df51",
+      "git_blob": "0e9e585085dd8ef6354235695a703bc19579453e"
+    },
+    "requirements": {
+      "path": "research/financial-lab/fr-funding-native-integration-candidate/requirements.lock",
+      "commit": "4926260f9b86a28b793ed42fbb4d63b2cda2df51",
+      "git_blob": "a848afc735c5034468a47a97c0d90c4327f2937d"
+    }
+  },
+  "offline_inputs": {
+    "a14": {
+      "path": "schemas/research-asset-contract-v0.1.json",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "012f1188bc3aadd678b99bee7fa14713403fef1c"
+    },
+    "assets49": {
+      "path": "research/financial-lab/DF-FR-049/metrics-result-assets.json",
+      "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+      "git_blob": "43c8c82b610288dafb02e721a0a7bb17e9972166"
+    },
+    "projection": {
+      "path": "research/financial-lab/DF-FR-051/projection.gz.b64",
+      "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+      "git_blob": "6db67265721438b9210512dfabc126b23da1d367"
+    },
+    "cases": {
+      "path": "research/financial-lab/DF-FR-050/native-cases.jsonl",
+      "commit": "0c88639fd806310ad6062f75fa96af41690889a3",
+      "git_blob": "6c4c15b7b18ff56555088778c6456fe0cd406794"
+    }
+  },
+  "release_review_not_install_lock": [
+    {
+      "name": "nautilus-trader",
+      "version": "2.0.0rc11",
+      "license": "LGPL-3.0-only",
+      "decision": "precision replay, synthetic only",
+      "url": "https://pypi.org/project/nautilus-trader/2.0.0rc11/"
+    },
+    {
+      "name": "deap",
+      "version": "1.4.3",
+      "license": "LGPL family, FR015 reports LGPL-3.0-or-later",
+      "decision": "bounded GP only",
+      "url": "https://pypi.org/project/deap/1.4.3/"
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5",
+      "license": "BSD-3-Clause + bundled notices",
+      "decision": "screening and metrics",
+      "url": "https://pypi.org/project/numpy/2.3.5/"
+    },
+    {
+      "name": "pandas",
+      "version": "2.2.3",
+      "license": "BSD-3-Clause",
+      "decision": "offline audit, asof",
+      "url": "https://pypi.org/project/pandas/2.2.3/"
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.0",
+      "license": "BSD-3-Clause + bundled notices",
+      "decision": "offline W1",
+      "url": "https://pypi.org/project/scipy/1.17.0/"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "license": "MIT",
+      "decision": "structure only",
+      "url": "https://pypi.org/project/jsonschema/4.26.0/"
+    },
+    {
+      "name": "statsmodels",
+      "version": "0.14.5",
+      "license": "BSD-3-Clause",
+      "decision": "conditional",
+      "url": "https://pypi.org/project/statsmodels/0.14.5/"
+    },
+    {
+      "name": "duckdb",
+      "version": "1.4.3",
+      "license": "MIT",
+      "decision": "conditional",
+      "url": "https://pypi.org/project/duckdb/1.4.3/"
+    },
+    {
+      "name": "hftbacktest",
+      "version": "2.4.3",
+      "license": "MIT",
+      "decision": "conditional",
+      "url": "https://pypi.org/project/hftbacktest/2.4.3/"
+    },
+    {
+      "name": "vectorbt",
+      "version": "0.28.1",
+      "license": "Apache-2.0 with Commons Clause",
+      "decision": "excluded from open distribution baseline",
+      "url": "https://pypi.org/project/vectorbt/0.28.1/"
+    },
+    {
+      "name": "ribs",
+      "version": "0.8.3",
+      "license": "MIT",
+      "decision": "defer",
+      "url": "https://pypi.org/project/ribs/0.8.3/"
+    },
+    {
+      "name": "optuna",
+      "version": "4.5.0",
+      "license": "MIT + third party notices",
+      "decision": "defer",
+      "url": "https://pypi.org/project/optuna/4.5.0/"
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.7.2",
+      "license": "BSD-3-Clause",
+      "decision": "defer, no training",
+      "url": "https://pypi.org/project/scikit-learn/1.7.2/"
+    },
+    {
+      "name": "temporalio",
+      "version": "1.18.2",
+      "license": "MIT (SDK)",
+      "decision": "defer",
+      "url": "https://pypi.org/project/temporalio/1.18.2/"
+    },
+    {
+      "name": "mlflow",
+      "version": "3.5.0",
+      "license": "Apache-2.0",
+      "decision": "defer",
+      "url": "https://pypi.org/project/mlflow/3.5.0/"
+    }
+  ],
+  "synthetic_probe": {
+    "audit": {
+      "W1_bps": 13.5,
+      "accounts": 156,
+      "asof": [
+        0,
+        1
+      ],
+      "correlation": 1,
+      "holds": 6,
+      "points": 18876,
+      "wallets": 11
+    },
+    "contract": {
+      "accepted_in_order_empty_live_59s_badtime": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "date_time_registered": false
+    },
+    "packages": {
+      "attrs": "26.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.6.3",
+      "scipy": "1.17.0",
+      "typing-extensions": "4.16.0"
+    },
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "wal": {
+      "after": [
+        "same",
+        "conflict",
+        9999946,
+        1,
+        1
+      ],
+      "before": [
+        "new",
+        "conflict",
+        9999946,
+        1,
+        1
+      ]
+    }
+  },
+  "formal_acceptance": "NOT_RUN",
+  "next": "R25-P0"
+}
