@@ -29,3 +29,9 @@
 可复用原则：从固定版本读取完整源，按 task ID 检索精确表行与增量行，保持全量可回退。无匹配不推断没有证据；格式变更、语义冲突或不能确定来源时，读原件。直接使用成熟 Git 搜索即可；没有必要现在建向量库、独立索引服务或新模型。下一次真实问题再使用并观察实际节省。
 
 参考官方文档：[Git grep](https://git-scm.com/docs/git-grep.html)、[Git worktree](https://git-scm.com/docs/git-worktree.html)、[SQLite FTS5](https://www.sqlite.org/fts5.html)、[ast-grep](https://ast-grep.github.io/advanced/core-concepts)。候选来源不是安装或验收结论。
+
+## G02 首次实际源码定位（同一真实接续问题）
+
+已接通云端隔离研发环境，使用已有 ripgrep 15.2.0 从 FR048 本地保留候选中定位接续的真实效果、重复事件处理和事务边界；未启动服务器、未修改程序、未读取密码或真实授权数据。实际定位 `receive_and_index.mjs`（本地观测 SHA-256 1d62dd8821b7ca9b2a3bef66cd26fd60c20eb216874236de586a39405adf8e2b，98 行 / 9672 字节）；按 `BEGIN IMMEDIATE|COMMIT|ROLLBACK|INSERT INTO|event_id|result_sha256` 搜索，再读 53–87 行确认验签及事件绑定在事务之前、原子效果与投递记录在同一事务内、同事件与异事件同结果分别对账。该 read-only 源码核查定位了当前能力边界，不是重新运行实验。已有[FR048 独立冷审](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/9b4bff6194cddd52ba372fcfa92936fc186cb820/research/fr048-events-real-task-cold-review-20261225.json)保留实际运行结果：首次产物写入 1，重复 0，其它事件同结果 0。已读冷审未列上述本地源文件 SHA，所以不声称本地所读文件与原 runner 源精确相同。
+
+本次普通文本搜索已经足够，不安装 ast-grep 或 Serena。不能据此证明结构化检索无价值；待真实遇到跨文件符号关系或复杂语法匹配，再比较工具。下一步优先 G03：从固定实际回执形成确定性、来源绑定的验证输出，而不是重新阅读全部历史。
