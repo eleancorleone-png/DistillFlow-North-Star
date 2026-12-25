@@ -45,7 +45,7 @@ jobs:
               return json.loads(value, object_pairs_hook=pairs, parse_constant=lambda _: (_ for _ in ()).throw(ValueError('nonfinite JSON')))
           
           def git_blob(b):
-              return hashlib.sha1(b'blob ' + str(len(b)).encode('ascii') + b'\\0' + b).hexdigest()
+              return hashlib.sha1(b'blob ' + str(len(b)).encode('ascii') + bytes([0]) + b).hexdigest()
           
           def sha256(b):
               return hashlib.sha256(b).hexdigest()
