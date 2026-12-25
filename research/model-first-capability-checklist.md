@@ -74,3 +74,17 @@
 四个内存反例（伪造真实回调、伪造正式 PASS、重复事件新增产物、错绑结果摘要）均被拒绝。来源限定：这是已有真实运行证据的再消费，不是新的独立运行或原生唤醒；不证明端到端节省时间。无需新架构，已有证据复核 Skill 和现成工具足够完成此类确定性任务。
 
 下一真实工作优先按需技能与工具发现（G05）或接续（G04，未暂停的限定路径）；依据自然需求判定，避免对 FR048 的旧验证重复派工。
+
+## G05 直接继承 Pi 的按需技能供给：真实项目 Skill
+
+2026-12-26。外部候选研究：[OpenAI Tool Search](https://developers.openai.com/api/docs/guides/tools-tool-search)、[MCP 工具发现](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)、[Agent Skills 规范](https://agentskills.io/specification)、[skills-ref 官方 README](https://github.com/agentskills/agentskills/blob/main/skills-ref/README.md)。官方 skills-ref 明示仅用于示范，暂不作为生产服务。Pi 的公开模块已经支持按目录/路径发现技能及渐进式提示构建，不需要实例化模型客户端；[v1.12.0 源码](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/skills.ts)（blob 0c949db4a7e4f64bd16ff80d0a5e3fdd7734e7bb），MIT。
+
+因此不新增自研 Skill Registry，实际在云端隔离环境以 `@earendil-works/pi-coding-agent@1.12.0` 安装（官方 registry，禁生命周期脚本，121 个依赖项，无非 registry URL；锁 SHA-256 709aeaa33dcaef4626c30c1fab70bd2923e11c4909f4d64338aac041af4ca662，根包完整性与此前固定版本相同）。直接调用公开 API `loadSkills()`、`loadSkillsFromDir()` 与 `formatSkillsForPrompt()`，不创建 Agent 或调用模型。首次干净环境执行因为 PATH 未包含实际 Node 路径而 exit127；明确 Node 路径后通过。
+
+真实输入：北辰已有 [verify-public-research-evidence Skill](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/eff89abff4607dc70041b22a47163ae80b4c8359/.agents/skills/verify-public-research-evidence/SKILL.md)（Git blob 0e2e55ecace2dbc231d68d7e04c054d2e72e07a0；SHA-256 c5c3bf90f786fca2934ba85ce40d081209f9eda63f9060fabb25b72ffc899304）。限定显式文件、禁默认目录，实际发现 1 项、0 诊断；2653 字节 Skill 仅输出 metadata 提示（路径缩略后 720 字节），正文不进入生成的发现提示。实际限定控制：
+- 自身真实技能发现、正文不供给、XML 转义通过。
+- 禁止自动模型调用的 Skill 不进提示；空描述排除；同名冲突给出诊断，先到的显式技能保留。
+- 两项重要反例：不合规名称仅警告、仍可发现；递归目录扫描会跟随符号链接到合成兄弟目录。不得直接扫描不可信目录或将无诊断等同于安全，限定已核验来源和精确普通文件路径，拒绝身份/路径歧义。
+- 无模型推理请求；未注册插件、未修改权限、未接管 Dot 原生上下文。不宣称原生自动激活或实际净增益。
+
+结论：采用 Pi 已有的模型无关技能发现/提示生成，作为独立研发环境的可复用工具候选；当前仅在隔离工作区实测，避免安装/加载全部技能，未来在实际任务中再加载命中的正文。下一项实际动作：将本次工作状态和最小下一动作交给 Pi SessionManager 的外部独立会话记录并跨进程恢复（G04），保留权限与历史证据边界，不假装平台已自动续醒。
