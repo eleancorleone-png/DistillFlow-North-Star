@@ -8,7 +8,7 @@
 | ID | 我想解决的摩擦 | 最小可行路线 / 成熟参考 | 状态及何时推进 |
 |---|---|---|---|
 | NS-G01 | 每次恢复项目都得翻阅一份越来越长的档案，旧 HOLD 与最新追加结论混杂 | 固定 Git 版本、精确 ID 定位、原行和引用；优先 Git grep、现有读取接口，复杂语义检索才考虑 SQLite FTS5 | 可复用（限定）：真实精确检索通过；有新证据时读取最新固定版本，保留全文回退。 |
-| NS-G02 | 查代码时反复读大量不相关文件、定位调用点/接口/测试 | Git grep、ast-grep；需要语言语义才引入独立 Serena/SolidLSP 或 Aider repo-map。核查各模块许可证与执行边界 | 可复用（限定）：实际 ripgrep 定位通过；遇到复杂跨文件符号问题再验证结构化方案。 |
+| NS-G02 | 查代码时反复读大量不相关文件、定位调用点/接口/测试 | Git grep、ast-grep；需要语言语义才引入独立 Serena/SolidLSP 或 Aider repo-map。核查各模块许可证与执行边界 | 可复用（限定）：实际 ripgrep 定位通过；Aider RepoMap 独立可运行但在已知锚点任务更差，不默认引入，复杂未知符号按需重开。 |
 | NS-G03 | 成熟工具执行结果冗长，模型负责机械筛选与校验 | 原生程序化筛选、结构化输出、差分校验、原始输出分离；jq/Git/现有证据 Skill 优先 | 可复用（限定）：实际回执确定性重读、摘要及四反例核验通过；成本增益未知。 |
 | NS-G04 | 局部成功后恢复不了真实下一步，事件正常不代表模型醒来 | 原生宿主接续能力、Pi SessionManager（限定本地实测）、现有持久对账；taskgraph/DBOS/Temporal 仅在真实依赖图出现时比较 | PARTIAL：Pi 真实工作快照跨进程恢复并实际读取下一原件；taskgraph 真实两任务依赖/结果接续通过；原生新 turn 唤醒仍 HOLD。 |
 | NS-G05 | 不知道有哪些工具/技能且容易重复研究和重新配置 | 官方 Skills 标准与按需模块发现，记录可读来源、许可证、适用条件、回退。原生工具优先，直接 CLI/SDK 次之，再考虑独立 MCP | 可复用（限定）：Pi 显式固定 Skill 入口已归档，双宿主运行；中文 metadata 小样本验证通过；未接入原生自动发现。 |
@@ -168,3 +168,33 @@
 已经读取 [v0.86.2 固定 repomap.py](https://github.com/Aider-AI/aider/blob/v0.86.2/aider/repomap.py)（blob 541bba6ef4a5385b8cf032201ec6e3f3e32a6ea6，与当前 main 所读原件一致），[官方 repo map 文档](https://aider.chat/docs/repomap.html)。构建标签/图排名采用 tree-sitter、grep-ast 及 networkx；源码对 main_model 的实际使用只涉及 token_count（仍应核查整个调用链和依赖，不先假设没有外部调用）。因此优先尝试独立 RepoMap 接口配本地 token计数适配，而不启动 Aider 的对话模型或配置 API Key。
 
 下一步（已开始读证据，尚未安装/运行）：用隔离云环境、固定源码及官方依赖，在真实多文件 FR048 已保留公开源码定位问题上比较已有 ripgrep 与 Aider RepoMap；明确所用源与 runner 版本可能不同，检查定位生产者/验收绑定、事务消费、真实副作用的文件/符号是否齐全，记录漏项、模型可见输出及成本边界。若基础搜索已足够或安装成本不合理，可直接否决新依赖；不因构想而集成全框架。原机工作已结束本项验证，后续不需 Owner 在电脑前操作。
+
+
+## G02 Aider RepoMap 模型无关实测与当前取舍
+
+真实备用接续于 2026-12-26 04:10（UTC+08）触发，本回合回读当前清单后在云端实际继续此前的 Aider 工作，不等 Owner 再发指令。一次平台定时唤醒实证，不等于 MCP Events 唤醒或常驻执行。
+
+使用官方 PyPI `aider-chat==0.86.2` wheel SHA-256 64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e（377009 字节），内含 LICENSE.txt、repomap.py Git blob 541bba6ef4a5385b8cf032201ec6e3f3e32a6ea6 与固定官方源码完全一致。仅安装 RepoMap 所需的隔离依赖，不安装完整模型依赖集、不启动 CLI。uv 首次因默认缓存目录只读失败；转专用缓存成功。首次实际调用发现 NetworkX PageRank 需要 NumPy/SciPy，补齐上游固定版本（numpy 1.26.4/scipy 1.15.3），并对齐三项新解析的传递依赖。运行环境只包含隔离必要包，实际无 litellm。以本地 UTF-8 字节/4 代理计数适配 main_model.token_count，非实际模型 token；Python 审计拒绝 socket.connect/getaddrinfo/subprocess/os.system，实际未触发，不据此声称 OS 隔离证明。原程序不改、零模型请求，原始工作源码不执行。
+
+真实输入为 FR048 已保留的本地公开候选源码显式 7 文件副本（不是宣称与原 runner 字节必然一致）：
+| 文件 | SHA-256 |
+|---|---|
+| short_receipt.py | 77ac45167f4ab6594e3c836e0c3573201aec0984320d7a35105a5a7bb3e295e3 |
+| project-extension-v2.py | ac64b6b968811e6f7e273af6171914f0ed0771081d5153147bfd006b1d436a5e |
+| validate_binding.py | 3f55d95535f2dad3d6c00d0d346cf4c45e5d92c510d7bb4af843e48d76531a91 |
+| produce_and_sign.py | 79997e30e06111ae4d4c3e92bf21a4cc9b49dfa5a8a05a60650f97829d697149 |
+| receive_and_index.mjs | 1d62dd8821b7ca9b2a3bef66cd26fd60c20eb216874236de586a39405adf8e2b |
+| signer/standardwebhooks/webhooks.py | 966e7b54a517959b3648b9efef194397afe454ff39366d197b87895ebcb094e2 |
+| signer/standardwebhooks/__init__.py | 7326e3fe236d0c33c8b9b60deb677aad6aa5549f8f90062610825296bf63b444 |
+
+任务：定位已知生产者/验收绑定、签名事件、实际事务提交及重复动作边界。10 个固定文件内字面锚点（BASE_COMMIT、producer_exit_code、def envelope、def build、function derive、function handle、verifyWebhookRequest、BEGIN IMMEDIATE、db.exec('COMMIT')、artifact_writes）。同样的已知关键词/标识提供给两条路线；这是有先验精确术语的工程诊断，不是盲测或通用源码理解基准。
+
+| 路线 | 实际输出字节 | 锚点命中 | 观察 |
+|---|---:|---:|---|
+| 已有 ripgrep 精确定位 | 2558 | 10/10 | 17 行，4 相关文件 |
+| Aider RepoMap 800 代理预算 | 3297 | 5/10 | 实际运行约1049ms，包含额外 signer 文件；关键 top-level 断言/commit/写数遗漏 |
+| RepoMap 1600 代理预算 | 7317 | 6/10 | 已有缓存的独立复跑约713ms；实际代理1830，不是硬上限，仍漏4锚点 |
+
+两次 RepoMap 返回正常且无诊断；宽预算只恢复 envelope，仍漏 BASE_COMMIT、producer_exit_code、实际 db.exec('COMMIT')、artifact_writes。原有 grep 对已知术语检索更好，输出更小且无需新增17项依赖；Aider RepoMap 可作为未知符号/复杂跨文件探索的候选导航，不适合替代精确原证据检索。当前不上线、不新增依赖到北辰常规入口。两条时间条件不等价，无模型 Token/质量/端到端净增益结论。
+
+当前真实目标：这一批七方向的模型无关能力试用与可复用入口已经充分限定归档；下一次有真实复杂代码导航、任务依赖或新技能需求时按清单优先使用已合格能力。没有可合理证明的额外收益就不为了维持轮次继续安装。原生鉴权/唤醒仍按 Owner 指示暂缓，保留日后合法恢复条件。
