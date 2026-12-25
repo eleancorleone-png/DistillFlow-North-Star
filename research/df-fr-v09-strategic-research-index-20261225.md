@@ -1,6 +1,7 @@
 # DF-FR V0.9 strategic research index
 2026-12-25 | Owner requested research and archival | All items queued, not newly validated.
-Baseline: https://github.com/eleancorleone-png/DistillFlow/blob/090674696e9fcf47f8613bd82bee1d286bab575d/vision/prd/DF-FR-PRD-V0.9-BINANCE-FIRST-DYNAMIC-BASELINE.md
+Historical research baseline: https://github.com/eleancorleone-png/DistillFlow/blob/090674696e9fcf47f8613bd82bee1d286bab575d/vision/prd/DF-FR-PRD-V0.9-BINANCE-FIRST-DYNAMIC-BASELINE.md
+Current requirements for new work (Owner-directed consistency revision, 2026-12-26): [fixed PRD](https://github.com/eleancorleone-png/DistillFlow/blob/44ea5bd670dd94129ee46d54609669fd065d53fe/vision/prd/DF-FR-PRD-V0.9-BINANCE-FIRST-DYNAMIC-BASELINE.md), identical PRD blob `fc0b18979ee2ab8b603f89c3cc4f2756efc68eff` on vision-archive and Owner amendment branch ([fixed Owner copy](https://github.com/eleancorleone-png/DistillFlow/blob/5b62e27d6e0eef09f22888e4827887196082d288/vision/prd/DF-FR-PRD-V0.9-BINANCE-FIRST-DYNAMIC-BASELINE.md)). Historical frozen experiments and their citations are unchanged. Stage A virtual/research-driven closed loop HOLD; stage B standalone long shadow NOT_RUN; stage C future only, not authorized; original M0–M12 and G2 unchanged. R25/P0 is scoped evidence, not formal acceptance. This PRD edit is a specific Owner instruction, not blanket permission for research rounds to change requirements.
 Prior survey: https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/54ae3f05d2eeb4c4991feef0933c062a5050634a/research/df-fr-open-source-market-strategy-fidelity-20261225.md
 Research queue (in order):
 R01 Binance historical data and coverage M1/M6
