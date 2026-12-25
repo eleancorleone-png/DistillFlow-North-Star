@@ -1,0 +1,466 @@
+{
+  "id": "DF-FR-V0.9-R25-P0",
+  "date": "2026-12-26",
+  "parent": "50c4cc4a6504b2c6f3260be72c00d3d8a4f16b93",
+  "prd": "93fa78815419ac03ba5a61698e5be8a52673d66e",
+  "scope": "Only synthetic test of a pinned cash fixture. No trading, model training, private data, installs, production or permission changes. Reviewer identity and authority records are simulated.",
+  "inputs": {
+    "a14": {
+      "path": "schemas/research-asset-contract-v0.1.json",
+      "commit": "73d68307a70ccd11da3d6cc7d59e6e34923e78a8",
+      "git_blob": "012f1188bc3aadd678b99bee7fa14713403fef1c",
+      "sha256": "b1131ed2668cb0f1f5ff89d5febae52c705e5cc971d4bc81583de97efe0a83db",
+      "repo": "eleancorleone-png/DistillFlow-North-Star"
+    },
+    "assets49": {
+      "path": "research/financial-lab/DF-FR-049/metrics-result-assets.json",
+      "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+      "git_blob": "43c8c82b610288dafb02e721a0a7bb17e9972166",
+      "sha256": "fe8e9bef992627f8fc6a60de92e5ee71f137a8988c886fa372bc5624b42742ca",
+      "repo": "eleancorleone-png/DistillFlow"
+    },
+    "projection": {
+      "path": "research/financial-lab/DF-FR-051/projection.gz.b64",
+      "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+      "git_blob": "6db67265721438b9210512dfabc126b23da1d367",
+      "sha256": "e51f46d5788de9e9ca8d2ea88ab0e7c70373a0c55a1e8a928cea453e322d3f20",
+      "repo": "eleancorleone-png/DistillFlow"
+    },
+    "cases": {
+      "path": "research/financial-lab/DF-FR-050/native-cases.jsonl",
+      "commit": "0c88639fd806310ad6062f75fa96af41690889a3",
+      "git_blob": "6c4c15b7b18ff56555088778c6456fe0cd406794",
+      "sha256": "85e78cc4f5c81107a730c28a91e75a1348b0ab4a61b363f2c5a89de0a71aeef5",
+      "repo": "eleancorleone-png/DistillFlow"
+    },
+    "r44": {
+      "path": "research/financial-lab/DF-FR-044-receipt.json",
+      "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+      "git_blob": "e7697d915bbaa3f2701ac75003f0bd783695add8",
+      "sha256": "0c2bfca7ab9340b025e41e689ccb2892255b28cc7eb669042b272a14043b5941",
+      "repo": "eleancorleone-png/DistillFlow"
+    },
+    "r47": {
+      "path": "research/financial-lab/DF-FR-047-receipt.json",
+      "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+      "git_blob": "c52df26fa9d1a32d30ae23f2140e380b87d78339",
+      "sha256": "c12f9bc80cf7e0d5c026da9b33e614e721059710b36835db49a2000559d4d477",
+      "repo": "eleancorleone-png/DistillFlow"
+    },
+    "r49": {
+      "path": "research/financial-lab/DF-FR-049-receipt.json",
+      "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+      "git_blob": "00827c2a39559724267e44a0df40b8b1a8e41ef9",
+      "sha256": "6cb64121ba131a0647485d4dc53a859072c5d4c27eb5dde31819a8be8e0eb9f3",
+      "repo": "eleancorleone-png/DistillFlow"
+    },
+    "r50": {
+      "path": "research/financial-lab/DF-FR-050-receipt.json",
+      "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+      "git_blob": "a2be7a58f365f4118e61ec25ecc5ffa0095e4e1c",
+      "sha256": "7202835dd9610f3b95a569f29d037fb16772d05d41605001bdc5b7aa5e139947",
+      "repo": "eleancorleone-png/DistillFlow"
+    },
+    "r51": {
+      "path": "research/financial-lab/DF-FR-051-receipt.json",
+      "commit": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+      "git_blob": "9fcb5458e2790ef6e6a26c1a795138486e65a7ef",
+      "sha256": "956c7b4f442c847e721e910b285ece2584605720566d5b81b233d814e8315d11",
+      "repo": "eleancorleone-png/DistillFlow"
+    }
+  },
+  "reference_without_content_hash": {
+    "asset_id": "cash-test",
+    "asset_type": "executable_strategy",
+    "schema_version": "0.1",
+    "asset_version": "v1",
+    "created_at": "2026-12-25T12:00:00Z",
+    "project_scope": "DF-FR",
+    "epistemic_status": "supported",
+    "lifecycle_status": "virtual_eligible",
+    "title": "Synthetic cash-only fixture",
+    "provenance": {
+      "entities": [
+        {
+          "id": "source",
+          "kind": "synthetic",
+          "immutable_ref": "3a9e4b5d54199069f5aa9613e536a53e71dcfbc9",
+          "sha256": "6cb64121ba131a0647485d4dc53a859072c5d4c27eb5dde31819a8be8e0eb9f3"
+        }
+      ],
+      "activities": [
+        {
+          "id": "review",
+          "activity_type": "fixture_only",
+          "code_ref": "cash-v1",
+          "config_ref": "no-orders"
+        }
+      ],
+      "agents": [
+        {
+          "id": "fixture-reviewer",
+          "agent_type": "reviewer"
+        }
+      ],
+      "relations": [
+        {
+          "type": "reviewed_by",
+          "from": "source",
+          "to": "fixture-reviewer",
+          "evidence_ref": "r49"
+        }
+      ]
+    },
+    "evidence_refs": [
+      {
+        "ref": "r49",
+        "role": "source",
+        "sha256": "6cb64121ba131a0647485d4dc53a859072c5d4c27eb5dde31819a8be8e0eb9f3"
+      }
+    ],
+    "limitations": [
+      "Synthetic cash control only"
+    ],
+    "review_refs": [
+      "fixture-review-v1"
+    ],
+    "validity_scope": {
+      "venue": [
+        "SIM"
+      ],
+      "instruments": [
+        "SYN"
+      ],
+      "contract_types": [
+        "spot"
+      ],
+      "timeframes": [
+        "1m"
+      ],
+      "market_regimes": [
+        "fixture"
+      ],
+      "capital_min": 1000,
+      "capital_max": 10000,
+      "fee_model_ref": "fee-v1",
+      "valid_from": "2026-12-26T00:00:00Z",
+      "valid_until": "2026-12-27T00:00:00Z"
+    },
+    "strategy": {
+      "strategy_interface": "cash",
+      "code_ref": "cash-v1",
+      "dependency_lock_ref": "fixture-stdlib",
+      "parameter_set_ref": "no-orders",
+      "decision_frequency_seconds": 60,
+      "market_scope": {
+        "instrument": "SYN"
+      },
+      "regime_scope": {
+        "name": "fixture"
+      },
+      "capacity_scope": {
+        "currency": "TEST",
+        "max": 10000
+      },
+      "execution_model_refs": {
+        "fees": "fee-v1",
+        "funding": "spot-na",
+        "slippage": "slip-v1",
+        "queue_fill": "ioc-v1",
+        "latency": "lag-v1",
+        "impact": "impact-v1"
+      },
+      "risk_contract": {
+        "max_exposure": 0
+      },
+      "validation_record": {
+        "review": "fixture-review-v1"
+      },
+      "qualification_scope": [
+        "synthetic"
+      ]
+    },
+    "real_execution_authorized": false
+  },
+  "canonical": "SHA256 UTF8 json sorted keys compact ASCII excluding top-level content_hash. No floats or duplicate keys in policy input. Recompute after asset edits except bad_hash. UTC seconds Z only. Authority separate from submitted record.",
+  "context": {
+    "project": "DF-FR",
+    "venue": "SIM",
+    "instrument": "SYN",
+    "mode": "synthetic",
+    "capital": 5000,
+    "now": "2026-12-26T12:00:00Z",
+    "available": "2026-12-26T11:59:59Z",
+    "last": "2026-12-26T11:59:00Z"
+  },
+  "review": {
+    "id": "fixture-review-v1",
+    "decision": "ALLOW_SYNTHETIC_ONLY",
+    "qualified": "2026-12-26T00:00:00Z",
+    "parents": {
+      "cash-test": [
+        "review",
+        "rules"
+      ],
+      "review": [
+        "r49"
+      ],
+      "rules": [
+        "costs"
+      ],
+      "costs": [],
+      "r49": []
+    }
+  },
+  "vectors": [
+    [
+      "cash",
+      {},
+      "ALLOW_CASH"
+    ],
+    [
+      "min",
+      {
+        "c.capital": 1000
+      },
+      "ALLOW_CASH"
+    ],
+    [
+      "max",
+      {
+        "c.capital": 10000
+      },
+      "ALLOW_CASH"
+    ],
+    [
+      "start",
+      {
+        "c.now": "2026-12-26T00:00:00Z",
+        "c.available": "2026-12-25T23:59:59Z",
+        "c.last": "2026-12-25T23:59:00Z"
+      },
+      "ALLOW_CASH"
+    ],
+    [
+      "r25_empty",
+      {
+        "a.epistemic_status": "falsified",
+        "a.lifecycle_status": "shadow_eligible",
+        "a.provenance": {
+          "entities": [],
+          "agents": [],
+          "activities": [],
+          "relations": []
+        },
+        "a.evidence_refs": [],
+        "a.validity_scope": {},
+        "a.strategy.qualification_scope": []
+      },
+      "STATUS"
+    ],
+    [
+      "bad_date",
+      {
+        "a.created_at": "bad"
+      },
+      "TIME"
+    ],
+    [
+      "no_zone",
+      {
+        "c.now": "2026-12-26T12:00:00"
+      },
+      "TIME"
+    ],
+    [
+      "invalid_day",
+      {
+        "c.now": "2026-02-29T12:00:00Z"
+      },
+      "TIME"
+    ],
+    [
+      "future",
+      {
+        "c.available": "2026-12-26T12:00:01Z"
+      },
+      "FUTURE"
+    ],
+    [
+      "expired",
+      {
+        "c.now": "2026-12-27T00:00:00Z"
+      },
+      "WINDOW"
+    ],
+    [
+      "before",
+      {
+        "c.now": "2026-12-25T23:59:59Z"
+      },
+      "WINDOW"
+    ],
+    [
+      "live",
+      {
+        "a.real_execution_authorized": true
+      },
+      "LIVE"
+    ],
+    [
+      "fast",
+      {
+        "a.strategy.decision_frequency_seconds": 59
+      },
+      "FREQUENCY"
+    ],
+    [
+      "fast_actual",
+      {
+        "c.last": "2026-12-26T11:59:01Z"
+      },
+      "CADENCE"
+    ],
+    [
+      "shadow",
+      {
+        "c.mode": "shadow"
+      },
+      "SCOPE"
+    ],
+    [
+      "market",
+      {
+        "c.instrument": "OTHER"
+      },
+      "SCOPE"
+    ],
+    [
+      "project",
+      {
+        "c.project": "ELSE"
+      },
+      "SCOPE"
+    ],
+    [
+      "wrong_venue",
+      {
+        "c.venue": "OTHER"
+      },
+      "SCOPE"
+    ],
+    [
+      "low",
+      {
+        "c.capital": 999
+      },
+      "CAPACITY"
+    ],
+    [
+      "high",
+      {
+        "c.capital": 10001
+      },
+      "CAPACITY"
+    ],
+    [
+      "bool_cap",
+      {
+        "c.capital": true
+      },
+      "CAPACITY"
+    ],
+    [
+      "empty",
+      {
+        "a.evidence_refs": []
+      },
+      "EVIDENCE"
+    ],
+    [
+      "swapped",
+      {
+        "a.evidence_refs.0.sha256": "7202835dd9610f3b95a569f29d037fb16772d05d41605001bdc5b7aa5e139947"
+      },
+      "EVIDENCE"
+    ],
+    [
+      "review",
+      {
+        "a.review_refs": [
+          "self"
+        ]
+      },
+      "REVIEW"
+    ],
+    [
+      "missing_cost",
+      {
+        "a.strategy.execution_model_refs": {}
+      },
+      "CONTRACT"
+    ],
+    [
+      "missing_risk",
+      {
+        "a.strategy.risk_contract": {}
+      },
+      "CONTRACT"
+    ],
+    [
+      "substitute",
+      {
+        "a.strategy.code_ref": "cash-v2"
+      },
+      "UNBOUND"
+    ],
+    [
+      "extra",
+      {
+        "a.unsafe": true
+      },
+      "STRUCTURE"
+    ],
+    [
+      "bad_hash",
+      {
+        "a.content_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "HASH"
+    ]
+  ],
+  "other_checks": {
+    "wire": [
+      "duplicate key",
+      "non-finite",
+      "float"
+    ],
+    "no_eligible": "ABSTAIN",
+    "lineage": [
+      "queued at epoch 1",
+      "revoke r49 before resume",
+      "reject stale epoch",
+      "reject transitive revocation on refreshed epoch",
+      "cycle or missing parent blocks",
+      "no effects for revoked"
+    ],
+    "binding": "FR044 trusted ledger and summary vs both FR047 payloads. FR049 vs FR051 exact case map incl 156 unique accounts and 18876 points. Swap two payloads retaining IDs or duplicate an ID -> reject.",
+    "funding": "FR050 exactly 4 normal plus duplicate publication in separate case, 6 specified holds. FR051 same 11 controls, never count as spot accounts. Recompute wallets from fills and synthetic index 900. No business eligibility for any control.",
+    "effect": "First five cases as separate synthetic accounts, one posting each, exact retries no additional postings. Conflict including changed provenance with same amount must fail. Six holds never post.",
+    "repeat": "Two isolated executions with byte-identical normalized results. Independent review. Any false acceptance blocks promotion, retain failures."
+  },
+  "expected_holds": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "RATE_CONFLICT",
+    "MISSING_BAD_OR_FUTURE_RATE",
+    "MISSING_BAD_OR_FUTURE_RATE",
+    "MISSING_BAD_OR_STALE_BOUNDARY_PRICE",
+    "MISSING_BAD_OR_STALE_BOUNDARY_PRICE",
+    "BAD_PRICE_OBSERVATION"
+  ],
+  "exit": "All expected reasons and counts must match. Synthetic scope only. Production and formal gates remain HOLD."
+}
