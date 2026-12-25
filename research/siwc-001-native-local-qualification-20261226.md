@@ -1,0 +1,11 @@
+# SIWC-001 · native local qualification (2026-12-26)
+
+Status: local qualification verified; user-controlled OAuth initiated; actual inference not executed at record time.
+
+- Dedicated standard Windows account verified, medium token, isolated write/read passed. WSL2 normal user UID 1000; existing two clean Git workspaces, Python 3.12.3, Git 2.43.0, existing Node 24.24.0 (explicit path), uv 0.14.0 and Playwright MCP available.
+- Official DevKit pinned to 0a36fefeb913055c8c7a1a29b63d82b96b2e841a. Public anonymous clone in dedicated Linux workspace, isolated npm cache, 14 packages, build and actual official 57/57 tests passed. Windows native Node 24.24.0 imported that same compiled official SDK successfully.
+- SDK requires OS-backed credential encryption. Local Windows provider uses installed pywin32 CryptProtectData/UnprotectData CurrentUser, UI_FORBIDDEN, app-specific entropy, private child stdin/stdout pipes, no credential command args/log output. Native smoke passed random roundtrip and tampered ciphertext rejection. A fresh dedicated state directory was created with inheritance disabled and only dedicated account, SYSTEM, and Administrators; independent parent readback verified ACL, empty directory before authentication. No changes to other directory ACLs; same-user malicious process or administrator isolation not established.
+- CLI has auth and catalog only; no model inference mode. OAuth handled by official SDK (browser, loopback, state/nonce, PKCE and normal consent). Auth launched after owner-authorized local test; user must approve in official browser. Sensitive state confined to local state dir. Do not copy, export or inspect credential contents. No model call, extra credit, API-key use or paid request in qualification.
+- Next: actual sanitized sharing state, fresh account catalog via official endpoint, explicit entitlement/config (never assume Sol Low = native Instant) and fresh quota evidence. One minimal authorized inference only if explicit lowest/Instant configuration evidence and no extra expense, no retries. Native UI Instant, SIWC inference, and Events-triggered execution are separate.
+
+Official docs: https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference ; https://learn.chatgpt.com/cookbook/articles/sign-in-with-chatgpt .
