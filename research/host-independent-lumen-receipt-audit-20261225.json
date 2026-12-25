@@ -1,0 +1,87 @@
+{
+  "schema": "north-star.host-independent-public-receipt-audit.v1",
+  "status": "PASS_STATIC_RECEIPT_AUDIT_ONLY",
+  "prior_failure": {
+    "run_id": 51713830106,
+    "job_id": 159864026812,
+    "source_commit": "313533fb5876477fd73d1bc337371af42b42bd2b",
+    "actual_exception": "ValueError: fixed blob mismatch",
+    "actual_exit_code": 1,
+    "diagnosis": "Workflow generation produced a Python bytes literal with two backslashes; Git blob header contained backslash and zero rather than NUL. Corrected only header expression to bytes([0]); fixed expected blob pins unchanged.",
+    "url": "https://github.com/eleancorleone-png/DistillFlow-North-Star/actions/runs/51713830106/job/159864026812"
+  },
+  "execution": {
+    "run_id": 51713890264,
+    "job_id": 159864216550,
+    "source_commit": "ae4d2845d9fe5256fff19975ee6926252bdf1b53",
+    "job_conclusion": "success",
+    "run_conclusion": "success",
+    "runner": "GitHub-hosted ubuntu-latest",
+    "source_url": "https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/ae4d2845d9fe5256fff19975ee6926252bdf1b53/.github/workflows/host-independent-lumen-receipt-20261225.yml",
+    "log_url": "https://github.com/eleancorleone-png/DistillFlow-North-Star/actions/runs/51713890264/job/159864216550",
+    "actual_output_line": "2026-12-25T03:03:11.5889233Z AUDIT_RESULT={\"limitations\": [\"This validates archived bytes, deterministic correctness, and binding only; it does not independently authenticate CAR server provenance or platform-level isolation.\", \"Identical original payloads cannot be distinguished by digest alone; source records and timestamps are separate identity evidence, not cryptographic seat attestations.\", \"No model scheduling, automatic wake, or subscription billing verification.\"], \"native_wake_tested\": false, \"new_car_calls\": 0, \"new_model_calls\": 0, \"oracle\": {\"x1\": 6, \"x2\": 24, \"x3\": 108}, \"recorded_car_state\": \"COLLECTING\", \"recorded_resource_unknowns\": {\"cost_internal\": \"UNKNOWN\", \"model_build\": \"UNKNOWN\", \"reasoning_effort\": \"UNKNOWN\", \"tokens\": \"UNKNOWN\"}, \"rejected_controls\": [\"request_duplicate_key\", \"request_substituted_case\", \"request_boolean_integer\", \"wrong_request_binding\", \"duplicate_seat\", \"answer_byte_length\", \"answer_hash\", \"answer_duplicate_key_even_if_rehashed\", \"answer_boolean_even_if_rehashed\", \"answer_wrong_value_even_if_rehashed\", \"score_substitution\", \"request_fixed_blob_mutation\", \"response_fixed_blob_mutation\"], \"request\": {\"blob_sha1\": \"7b5616ece51cfbdc31b1043f9daa0095dd2ef962\", \"commit\": \"39714313bbf716a237cd9d586d962f8b5d122279\", \"file_sha256\": \"3f8279c3c353adc3dc306d9214768ac22f5d03f8dae9a19737902f0b8c2d01a5\"}, \"response\": {\"blob_sha1\": \"3f0e875efc7613a6e08a35c55be15d8b911c32bc\", \"commit\": \"72c9e810d7bdd7dd7a61703899d1004bd0ec951d\", \"file_sha256\": \"b7a24b053ce7c8541f8bdad660c777cd4314426819857eb559438cc2262e09b0\"}, \"seats\": {\"a\": {\"bytes\": 25, \"maximum\": 3, \"score\": 3, \"sha256\": \"baf40a447cb7d6e0b10a81509fa8db93c258c8b2d1a392551f73ead2049db8b9\"}, \"b\": {\"bytes\": 25, \"maximum\": 3, \"score\": 3, \"sha256\": \"baf40a447cb7d6e0b10a81509fa8db93c258c8b2d1a392551f73ead2049db8b9\"}}, \"status\": \"PASS_STATIC_RECEIPT_AUDIT_ONLY\"}"
+  },
+  "audit": {
+    "limitations": [
+      "This validates archived bytes, deterministic correctness, and binding only; it does not independently authenticate CAR server provenance or platform-level isolation.",
+      "Identical original payloads cannot be distinguished by digest alone; source records and timestamps are separate identity evidence, not cryptographic seat attestations.",
+      "No model scheduling, automatic wake, or subscription billing verification."
+    ],
+    "native_wake_tested": false,
+    "new_car_calls": 0,
+    "new_model_calls": 0,
+    "oracle": {
+      "x1": 6,
+      "x2": 24,
+      "x3": 108
+    },
+    "recorded_car_state": "COLLECTING",
+    "recorded_resource_unknowns": {
+      "cost_internal": "UNKNOWN",
+      "model_build": "UNKNOWN",
+      "reasoning_effort": "UNKNOWN",
+      "tokens": "UNKNOWN"
+    },
+    "rejected_controls": [
+      "request_duplicate_key",
+      "request_substituted_case",
+      "request_boolean_integer",
+      "wrong_request_binding",
+      "duplicate_seat",
+      "answer_byte_length",
+      "answer_hash",
+      "answer_duplicate_key_even_if_rehashed",
+      "answer_boolean_even_if_rehashed",
+      "answer_wrong_value_even_if_rehashed",
+      "score_substitution",
+      "request_fixed_blob_mutation",
+      "response_fixed_blob_mutation"
+    ],
+    "request": {
+      "blob_sha1": "7b5616ece51cfbdc31b1043f9daa0095dd2ef962",
+      "commit": "39714313bbf716a237cd9d586d962f8b5d122279",
+      "file_sha256": "3f8279c3c353adc3dc306d9214768ac22f5d03f8dae9a19737902f0b8c2d01a5"
+    },
+    "response": {
+      "blob_sha1": "3f0e875efc7613a6e08a35c55be15d8b911c32bc",
+      "commit": "72c9e810d7bdd7dd7a61703899d1004bd0ec951d",
+      "file_sha256": "b7a24b053ce7c8541f8bdad660c777cd4314426819857eb559438cc2262e09b0"
+    },
+    "seats": {
+      "a": {
+        "bytes": 25,
+        "maximum": 3,
+        "score": 3,
+        "sha256": "baf40a447cb7d6e0b10a81509fa8db93c258c8b2d1a392551f73ead2049db8b9"
+      },
+      "b": {
+        "bytes": 25,
+        "maximum": 3,
+        "score": 3,
+        "sha256": "baf40a447cb7d6e0b10a81509fa8db93c258c8b2d1a392551f73ead2049db8b9"
+      }
+    },
+    "status": "PASS_STATIC_RECEIPT_AUDIT_ONLY"
+  },
+  "scope": "Fixed public synthetic evidence only. No model or CAR calls, no additional paid resource configured, no credential access, no persistent deployment or main modification. GitHub Actions workflow only on exact experimental branch and exact workflow file changes; this receipt addition is outside the trigger path."
+}
