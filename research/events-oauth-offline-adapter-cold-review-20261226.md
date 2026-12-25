@@ -1,0 +1,11 @@
+# North Star · Offline OAuth resource-server authentication candidate (2026-12-26)
+
+Status **GO_SCOPED_OFFLINE / REAL_AUTH_AND_EVENTS_HOLD**.
+
+Actual dedicated ordinary Windows host with existing JOSE 6.3.1 and official MCP Server SDK 2.6.0; no dependency/service or secret expansion. Mature JWT verification and SDK authInfo contract reused. Actual one valid synthetic signed RSA token and 23 verifier rejection cases (15 claim, 3 signature/key/algorithm, 5 invalid configuration), five HTTP edge rejection cases with zero factory dispatch, one SDK 2.6 synthetic initialize success with verified per-request authInfo. No listener, network traffic, authentic provider token, subscription or callback. Official SDK nodeWebhookSender exists; separate observed official implementation uses public-address checking and pinned DNS/hostname TLS, no redirects, bounded timeout/response.
+
+Independent reviewer read exact candidate and test files. Confirmed bearer shape gate, JOSE RS256 and RFC9068 typ, required iss/aud/exp/iat/client_id/sub/scope/jti, exact configured expected user/client and scope, lifespan <=1800s, scope/role denies, expiry recheck, origin/path binding, no default identity, no token logging in candidate. Source test counts match actual executing seat's report. Review is source/receipt review, not independent rerun. No claim of live provider assurance.
+
+Limitations: expected audience membership in aud array, not strict sole audience; JTI nonempty only, bearer replay/revocation and duplicate proxy headers not proven. SDK/transport logs require checks for inadvertent token exposure. Actual Auth0 issuer/JWKS and exact client/subject claims, resource compatibility, new private Tunnel authorization header forwarding and verified authInfo in modern Events methods remain HOLD. Legacy initialize check is not real modern subscription or actual wake.
+
+No old tunnel, app, private data, or fee modification. Next only after owner-created independent tunnel: qualify official resource metadata and OAuth client with fixed audience and least privilege, prove read-only actual authorized call, then separately authorize finite real event. Credential handling and live subscription need their own safeguards.
