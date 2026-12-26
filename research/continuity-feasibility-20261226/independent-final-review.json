@@ -1,0 +1,20 @@
+{
+  "status": "PASS_SCOPED",
+  "reviewed_report_commit": "c5033bf3d4d5a9f3de73520cf22369b720544b81",
+  "reviewed_machine_asset_commit": "9a949c9a27730ba78f4db6b25eb36745f41fe6f7",
+  "reviewed_observer_result_commit": "07e5f1e13cc462948fce070fea45162568daa2cd",
+  "findings": [
+    "24 synthetic classifications and confusion counts agree",
+    "native wake remains HOLD; no formal integration or schedule/workflow changes",
+    "narrow approval-dependent recommendation justified"
+  ],
+  "limitations": [
+    "zero actual experimental model invocations, not zero research/review subagent work",
+    "no empirical native host reliability conclusion",
+    "no material correction required"
+  ],
+  "workflow_blob_unchanged": {
+    "AGENTS": "59ed6ebf650824248c82ec4a43388bae03a7b7e1",
+    "WORK_FEEDBACK": "07cdafded7067191e389a75530d2b62b24c0aa0f"
+  }
+}
