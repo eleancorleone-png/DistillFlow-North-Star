@@ -1,0 +1,47 @@
+{
+  "scope": "one-time scheduled host recovery control; no event-native wake or ongoing guarantee",
+  "scheduled_for_utc": "2026-12-26T02:58:03Z",
+  "recorded_run_time_utc": "2026-12-26T02:58:45.078813Z",
+  "first_observed_notification_clock_utc": "2026-12-26T02:58:49Z",
+  "observed_start_of_workspace_read_utc": "2026-12-26T02:59:29Z",
+  "scheduled_to_recorded_run_seconds": 42.078813,
+  "scheduled_to_actual_audit_start_seconds": 91.960741,
+  "exact_cloud_reattached": true,
+  "actual_reattach_wall_s": 29.5,
+  "prior_turn_closed": true,
+  "intervening_user_research_message_before_scheduled_run": true,
+  "concurrent_user_trigger_observed": false,
+  "trigger": "automationTriggered",
+  "first_actual_audit": {
+    "actual_output_sha256": "601f81a8e836e34277a0b2a99d595c1d00f6a1fdd1c61598044a34e85e65ac2c",
+    "actual_start_utc": "2026-12-26T02:59:34.960741+00:00",
+    "exit": 0,
+    "expected_output_sha256": "601f81a8e836e34277a0b2a99d595c1d00f6a1fdd1c61598044a34e85e65ac2c",
+    "finish_utc": "2026-12-26T02:59:35.163715+00:00",
+    "handoff_sha256": "e411717afd0f45262651c94a7fa5b87ae0843ae386830525bbdcec9e749e0ba6",
+    "native_event_wake": "NOT_PROVEN",
+    "recovery_source_commit": "7ac556cefe38b8a4d6ac3cd861787dde7bb9a47d",
+    "source_pin_count": 16,
+    "status": "PASS_SCOPED_HOST_RECOVERY_WORK",
+    "task": "A"
+  },
+  "read_only_queue_readback": {
+    "integrity": "ok",
+    "states": [
+      [
+        "A",
+        "COMPLETE"
+      ],
+      [
+        "B",
+        "PENDING"
+      ]
+    ]
+  },
+  "status": "PASS_SCOPED_SCHEDULED_HOST_RECOVERY",
+  "limits": [
+    "one planned invocation; delayed relative to scheduled time",
+    "no exact scheduling SLA, no proof of independent native event-driven wake",
+    "second control independently pending"
+  ]
+}
