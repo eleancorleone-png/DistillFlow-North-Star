@@ -1,0 +1,11 @@
+# AECTR R01–R05 interim research — 2026-12-26
+Status: preliminary research; R05 NOT_RUN. No change to Dot workflow.
+## Evidence
+NS-F11/NS-G04 and AGENTS.md document premature completion, same-window successful continuation, and cross-session wake HOLD. FR043 ~7 min pause; P1-B scheduled wake not observed at target; P3-A premature end; D7 commit 77606e7b218fc5b42f0a44337a94a1d6a8c82773 at 06:45 UTC+8, Owner confirmed no subsequent work. D7 wake reportedly delayed ~27 min. Root cause of D7 unknown.
+## R01–R02
+Community and candidate survey: Ralph, Pi, taskgraph, SQLite, LangGraph, Temporal, DBOS. Prefer existing assets and independent evidence; no fixed-version comprehensive audit. Community reports are anecdotes, not causal evidence.
+## R03–R04
+Separate goal, task and host state; distinguish completion claims, commits, actual execution and independent acceptance. Candidate modules: cognitive assistance, durable state, environment recovery, documented host observations. Cloud Plugin Hooks reported unsupported in prior survey; official documentation https://learn.chatgpt.com/docs/plugins and https://developers.openai.com/plugins/build/plugins require fresh verification before implementation. Dot compatibility HOLD. Respect explicit stop, authorization, budget and platform constraints. No changes to workflow.
+## R05
+Proposed isolated tests: local/global completion, dependency, approval, owner stop, host limit, unknown state, scheduled vs actual execution, duplicate evidence, missing evidence, lost workspace, no valuable work. Persistence tests: reopen, rollback, committed state, duplicates, missing evidence, inconsistent data, authorization changes, stop state. References: https://www.sqlite.org/testing.html and https://arxiv.org/abs/2308.03688 . No actual frozen fixtures, execution, independent review or model comparison yet. Proposed metrics: false stop/continue, manual intervention, duplicate effects, recovery quality, cost and stop compliance. Thresholds provisional.
+Owner decision: do not disrupt ongoing DF-FR work; observe naturally occurring events; defer live Dot experiments. This is a consolidated conversation-derived interim record, not a verified source audit or completed experiment.
