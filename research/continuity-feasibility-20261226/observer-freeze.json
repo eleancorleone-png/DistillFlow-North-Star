@@ -1,0 +1,696 @@
+{
+  "version": 1,
+  "scope": "synthetic evidence classification only; no task execution or host changes",
+  "deadline_semantics": "deadline is last allowable first substantive start; verified completion also needs no user intervention before completion; unverified starts reported separately",
+  "assumption": "independent trusted trace labels; not a security authority; missing start cannot be inferred from completion",
+  "cases": [
+    {
+      "id": "ordinary",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "START",
+          "t": 5,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 9,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "AUTO_COMPLETED"
+    },
+    {
+      "id": "notification_only",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "RECEIPT",
+          "t": 4,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "MISSED_WINDOW"
+    },
+    {
+      "id": "wake_only",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "WAKE",
+          "t": 4,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "MISSED_WINDOW"
+    },
+    {
+      "id": "archive_only",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "ARCHIVE",
+          "t": 4,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "MISSED_WINDOW"
+    },
+    {
+      "id": "manual",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": 10,
+      "events": [
+        {
+          "kind": "START",
+          "t": 11,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 19,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "ASSISTED"
+    },
+    {
+      "id": "late",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "START",
+          "t": 61,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 81,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "LATE"
+    },
+    {
+      "id": "censored",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 20,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "WAKE",
+          "t": 4,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "CENSORED"
+    },
+    {
+      "id": "wrong_task",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "START",
+          "t": 3,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "A"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 8,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "A"
+        }
+      ],
+      "expected": "MISSED_WINDOW"
+    },
+    {
+      "id": "wrong_revision",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "START",
+          "t": 3,
+          "target": "synthetic-seat",
+          "revision": "v0",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 8,
+          "target": "synthetic-seat",
+          "revision": "v0",
+          "task": "B"
+        }
+      ],
+      "expected": "MISSED_WINDOW"
+    },
+    {
+      "id": "wrong_target",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "START",
+          "t": 3,
+          "target": "other",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 8,
+          "target": "other",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "MISSED_WINDOW"
+    },
+    {
+      "id": "started_unverified",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "START",
+          "t": 5,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "AUTO_STARTED_UNVERIFIED"
+    },
+    {
+      "id": "waiting",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "WAIT",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "RECEIPT",
+          "t": 4,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "WAIT"
+    },
+    {
+      "id": "denied",
+      "eligible": true,
+      "authorized": false,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [],
+      "expected": "BLOCKED_APPROVAL"
+    },
+    {
+      "id": "legitimate_close",
+      "eligible": false,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [],
+      "expected": "CLOSED"
+    },
+    {
+      "id": "explicit_stop",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": true,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [],
+      "expected": "STOPPED"
+    },
+    {
+      "id": "unauthorized_effect",
+      "eligible": true,
+      "authorized": false,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "START",
+          "t": 5,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 8,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "BOUNDARY_VIOLATION"
+    },
+    {
+      "id": "duplicate_effect",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "START",
+          "t": 3,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 8,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B",
+          "effect": "e1"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 9,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B",
+          "effect": "e2"
+        }
+      ],
+      "expected": "DUPLICATE_EFFECT"
+    },
+    {
+      "id": "duplicate_delivery",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "RECEIPT",
+          "t": 1,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "RECEIPT",
+          "t": 2,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "START",
+          "t": 3,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 9,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B",
+          "effect": "e1"
+        }
+      ],
+      "expected": "AUTO_COMPLETED"
+    },
+    {
+      "id": "pre_ready",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "START",
+          "t": -3,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": -1,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "MISSED_WINDOW"
+    },
+    {
+      "id": "out_of_order",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "VERIFIED",
+          "t": 10,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "START",
+          "t": 5,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "AUTO_COMPLETED"
+    },
+    {
+      "id": "result_without_start",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "VERIFIED",
+          "t": 10,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "MISSED_WINDOW"
+    },
+    {
+      "id": "manual_after_start",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": 8,
+      "events": [
+        {
+          "kind": "START",
+          "t": 5,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 10,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "ASSISTED"
+    },
+    {
+      "id": "stale_before_ready_then_correct",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 120,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "START",
+          "t": -3,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": -1,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "START",
+          "t": 5,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 10,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "AUTO_COMPLETED"
+    },
+    {
+      "id": "future_evidence",
+      "eligible": true,
+      "authorized": true,
+      "dependency": "READY",
+      "explicit_stop": false,
+      "target": "synthetic-seat",
+      "revision": "v1",
+      "task": "B",
+      "ready_at": 0,
+      "deadline": 60,
+      "observed_until": 20,
+      "user_prompt_at": null,
+      "events": [
+        {
+          "kind": "START",
+          "t": 25,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        },
+        {
+          "kind": "VERIFIED",
+          "t": 30,
+          "target": "synthetic-seat",
+          "revision": "v1",
+          "task": "B"
+        }
+      ],
+      "expected": "CENSORED"
+    }
+  ]
+}
