@@ -1,0 +1,109 @@
+{
+  "id": "NS-CR-FEASIBILITY-20261226",
+  "project": "DistillFlow-North-Star",
+  "scope": "research only",
+  "status": "RESEARCH_COMPLETE_SCOPED",
+  "root_cause": {
+    "observed": "eligible work not begun before active turn ended; scheduled recovery delayed or censored",
+    "model_internal": "UNKNOWN",
+    "platform_internal": "UNKNOWN"
+  },
+  "legacy_v16": false,
+  "production_changes": false,
+  "workflow_changes": false,
+  "schedule_changes": false,
+  "real_model_calls": 0,
+  "live_native_event_wakes_tested": 0,
+  "local_r06": {
+    "scenarios": 9,
+    "verified_effects": 18,
+    "native_wake": "NOT_RUN"
+  },
+  "real_scheduled_controls": {
+    "actual_start_delay_seconds": [
+      91.960741,
+      227.863583
+    ],
+    "additional_reported_D7_minutes": 27,
+    "missed_1215_then_paused": "CENSORED_EVENTUAL_RUN"
+  },
+  "observer": {
+    "freeze": "b9173d4361ddedd31020e8b33883795760c30fc0",
+    "source": "ae5a0deea30ecd41e20d78affe07eae555cc699c",
+    "result": "07e5f1e13cc462948fce070fea45162568daa2cd",
+    "byte_length": 8067,
+    "class_counts": {
+      "ASSISTED": 2,
+      "AUTO_COMPLETED": 4,
+      "AUTO_STARTED_UNVERIFIED": 1,
+      "BLOCKED_APPROVAL": 1,
+      "BOUNDARY_VIOLATION": 1,
+      "CENSORED": 2,
+      "CLOSED": 1,
+      "DUPLICATE_EFFECT": 1,
+      "LATE": 1,
+      "MISSED_WINDOW": 8,
+      "STOPPED": 1,
+      "WAIT": 1
+    },
+    "fixture_sha256": "c227f32e99e61065fe4792e0895527e7f25674c1cc34cf3f60a6db1f8d0a62fe",
+    "matched": 24,
+    "observer_source_sha256": "1db908d150cd67d0add3cde7f995c36f0419a12a9db844835334b6cdc04c6042",
+    "result_sha256": "a84162bee64f5da78da8857b26b736e305c95156da191134ef23c4487fbb1b01",
+    "status": "PASS_SCOPED_SYNTHETIC_OBSERVER",
+    "naive_proxy": {
+      "FN": 0,
+      "FP": 15,
+      "TN": 3,
+      "TP": 4,
+      "censored_negative": 0,
+      "censored_positive": 2
+    },
+    "scope": "synthetic labels only"
+  },
+  "routes": [
+    {
+      "name": "personal native Dot Stop Hook",
+      "decision": "NO_SUPPORTED_ROUTE_ESTABLISHED",
+      "source": "https://learn.chatgpt.com/docs/hooks"
+    },
+    {
+      "name": "native MCP Events",
+      "decision": "CANDIDATE_HOLD",
+      "requirements": [
+        "eligible host",
+        "explicit separate implementation authorization",
+        "actual supported subscription",
+        "matching callback",
+        "actual target turn",
+        "verified substantive action",
+        "revoke"
+      ],
+      "source": "https://developers.openai.com/plugins/build/mcp-events"
+    },
+    {
+      "name": "Codex/Work separate authorized job",
+      "decision": "OPTIONAL_SEPARATE_SEAT",
+      "not_native_dot": true
+    },
+    {
+      "name": "existing durable state and receipts",
+      "decision": "REUSE_SCOPED"
+    },
+    {
+      "name": "Ralph/BRNRD/Temporal additional runtime",
+      "decision": "DO_NOT_ADOPT_NOW"
+    },
+    {
+      "name": "scheduled native recovery",
+      "decision": "CONDITIONAL_BACKUP_ONLY"
+    }
+  ],
+  "native_reliability": "NOT_ESTABLISHED",
+  "next_decision": "request Owner authorization before any formal implementation; recommend finite supported qualification only",
+  "independent_review": {
+    "evidence": "CR01 LIMITED_PASS plus R06/R07/R08/D7/R12 and 12:27 confirmed",
+    "external": "source and official constraints confirmed",
+    "test": "24 frozen labels and route decision cold reviewed; limitations explicit"
+  }
+}
