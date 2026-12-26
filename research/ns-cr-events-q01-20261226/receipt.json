@@ -1,0 +1,46 @@
+{
+  "id": "NS-CR-EVENTS-Q01",
+  "at": "2026-12-26T12:38:00+08:00",
+  "authorization": "Owner approved finite native qualification, no permanent deployment",
+  "actual": {
+    "native_discovery_tool": true,
+    "read_result": {
+      "fixture": "ns-events-discovery-v1",
+      "authenticated": true,
+      "subscriptions": false,
+      "callbacks": false
+    },
+    "subscription_tool_declared_disabled": true,
+    "original_machine": "OFFLINE",
+    "private_tunnel_last_state": "CLOSED_ROLLBACK_VERIFIED",
+    "site_hosting_capability": "Cloudflare HTTP-only, D1/R2 available; protected event-secret storage and official sender runtime not established",
+    "github_supported_trigger": "pull_request",
+    "current_open_prs_returned": {
+      "north_star": 0,
+      "df_fr": 0
+    },
+    "actual_subscription_calls": 0,
+    "callback_verifications": 0,
+    "deliveries": 0,
+    "target_new_turn": 0,
+    "target_substantive_action": 0,
+    "revocations_needed": 0
+  },
+  "status": "HOLD_PRECONDITION_NOT_RUN_E2E",
+  "watchdog": {
+    "status": "DEFERRED",
+    "prototype": "NOT_RUN",
+    "reason": "native wake unqualified; no new genuine event source; previous durable observer and state assets cover local classification; no purpose for persistent monitor"
+  },
+  "next": {
+    "test": "One finite official subscription to an eligible authenticated service with a genuine pre-authorized completion dependency; prove actual new target turn, independent substantive read/check, exact result and revocation",
+    "requires": [
+      "supported subscription-capable service",
+      "secure authenticated subscription storage and HTTPS transport",
+      "actual authorized account / host available",
+      "specific real pending task and frozen acceptance",
+      "no new expenses, permissions, or unsafe changes"
+    ],
+    "stop": "HOLD if unavailable or unknown; no dummy events, recurring wake, global shell, or retry without reconciled state"
+  }
+}
