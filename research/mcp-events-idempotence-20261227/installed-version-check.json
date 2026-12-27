@@ -1,0 +1,24 @@
+{
+  "install_scripts_run": false,
+  "integrity_entries_all_sha512": true,
+  "lock_sha256": "514397880f5ac7f18c98b04fbfeb6918b18d61b86a39afa469d388dfbc61e1b0",
+  "official_registry_only": true,
+  "package_count": 15,
+  "versions": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/core": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "@opentelemetry/api": "1.9.1",
+    "cross-spawn": "7.1.2",
+    "eventsource": "3.0.7",
+    "eventsource-parser": "3.1.1",
+    "isexe": "2.0.0",
+    "jose": "6.3.1",
+    "path-key": "3.1.1",
+    "pkce-challenge": "5.0.2",
+    "shebang-command": "2.0.0",
+    "shebang-regex": "3.0.0",
+    "which": "2.0.2",
+    "zod": "4.6.7"
+  }
+}

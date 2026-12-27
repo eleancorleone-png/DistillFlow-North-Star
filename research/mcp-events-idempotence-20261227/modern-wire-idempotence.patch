@@ -1,0 +1,81 @@
+--- a/modern-wire.mjs
++++ b/modern-wire.mjs
+@@ -27,12 +27,53 @@
+ });
+ events.registerEvent("job.completed",{description:"Fixed dummy event only",emitOnly:true,replay:false,delivery:{poll:false,push:false},inputSchema:z.object({job_id:z.literal("dummy-f10")}).strict(),payloadSchema:z.object({job_id:z.literal("dummy-f10")}).strict(),match:(_ctx,e,a)=>e.data.job_id===a.job_id});
+ const handler=createMcpHandler(()=>new McpServer({name:"north-star-openai-modern-wire-synthetic",version:"0.0.1"},{capabilities:{events:{}},extensions:[events]}),{responseMode:"json",legacy:"stateless",onerror:e=>errors.push(e.name)});
++// This narrow adapter exists only in the finite single-owner .invalid fixture.
++// It never changes principal validation or a generic not-found into success.
++let knownActiveId=null, cancelledId=null, cancelledResult=null, idempotentReplies=0;
++function fixedTuple(p,method){
++ const args=p?.arguments, d=p?.delivery;
++ return p?.name==="job.completed" && args && Object.keys(args).length===1 && args.job_id==="dummy-f10" &&
++   d?.mode==="webhook" && d.url===callback &&
++   (method==="events/subscribe" ? Object.keys(d).length===3 && d.secret===secret : Object.keys(d).length===2);
++}
++function knownRecord(rec,id){
++ return rec?.id===id && rec.principal==="dummy-owner" && rec.name==="job.completed" &&
++   rec.arguments?.job_id==="dummy-f10" && Object.keys(rec.arguments).length===1 && rec.url===callback;
++}
++async function fixtureFetch(req){
++ const body=await req.clone().json(), method=body.method, args=body.params;
++ const who=principal;
++ const scoped=who==="dummy-owner" && (method==="events/subscribe"||method==="events/unsubscribe") &&
++   fixedTuple(args,method);
++ const before=knownActiveId ? await store.get(knownActiveId) : undefined;
++ // Actual SDK validates and acts first, including wrong principal and bad parameters.
++ const response=await handler.fetch(req);
++ if(!scoped || who!==principal || response.status!==200)return response;
++ const reply=await response.clone().json();
++ if(reply.jsonrpc!=="2.0" || reply.id!==body.id)return response;
++ if(method==="events/subscribe" && reply.result && !reply.error && typeof reply.result.id==="string"){
++   const active=await store.get(reply.result.id);
++   if(knownRecord(active,reply.result.id)){knownActiveId=reply.result.id;cancelledId=null;cancelledResult=null;}
++   return response;
++ }
++ if(method==="events/unsubscribe" && reply.result && !reply.error &&
++      knownActiveId && knownRecord(before,knownActiveId) && !(await store.get(knownActiveId))){
++   cancelledId=knownActiveId;cancelledResult=structuredClone(reply.result);knownActiveId=null;
++   return response;
++ }
++ if(method==="events/unsubscribe" && reply.error?.code===-32023 && reply.error?.data?.kind==="subscription" &&
++       cancelledId && cancelledResult!==null && knownActiveId===null && !(await store.get(cancelledId))){
++   idempotentReplies++;
++   return new Response(JSON.stringify({jsonrpc:"2.0",id:body.id,result:structuredClone(cancelledResult)}),{status:200,headers:{"content-type":"application/json"}});
++ }
++ return response;
++}
+ const scrub=x=>JSON.parse(JSON.stringify(x).replaceAll(secret,"<fixed-dummy-secret-redacted>"));
+ async function rpc(label,method,params,caps){
+   const body={jsonrpc:"2.0",id:++sequence,method,params:{...params,_meta:{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{name:"synthetic-openai-shape-probe",version:"0.0.1"},"io.modelcontextprotocol/clientCapabilities":caps}}};
+   const headers={"content-type":"application/json",accept:"application/json, text/event-stream","mcp-protocol-version":"2026-07-28","mcp-method":method};
+   if(params.name)headers["mcp-name"]=params.name;
+-  let response=await handler.fetch(new Request(endpoint,{method:"POST",headers,body:JSON.stringify(body)}));
++  let response=await fixtureFetch(new Request(endpoint,{method:"POST",headers,body:JSON.stringify(body)}));
+   const raw=await response.text();let parsed;try{parsed=JSON.parse(raw);}catch{parsed={non_json:true,body_sha256:sha(raw)};}
+   trace.push({label,principal:principal??"synthetic-unauthorized",request:scrub(body),headers,status:response.status,response:scrub(parsed),raw_response_sha256:sha(raw)});
+   return parsed;
+@@ -63,6 +104,23 @@
+    principal="other-dummy";const other=await rpc("unsubscribe_other_principal","events/unsubscribe",stop,caps);summary.other_principal_unsubscribe_denied=Boolean(other.error);summary.owner_subscription_retained=Boolean(await store.get(id));
+    principal="dummy-owner";const ended=await rpc("unsubscribe_owner","events/unsubscribe",stop,caps);summary.owner_unsubscribe_ok=Boolean(good(ended));summary.removed=!(await store.get(id));summary.final_count=await count();
+    const repeat=await rpc("unsubscribe_repeat","events/unsubscribe",stop,caps);summary.repeat_unsubscribe_ok=Boolean(good(repeat));summary.repeat_unsubscribe_error=repeat.error?.code??null;
++   // Wrong/unknown identity and changed filter/URL must still receive SDK refusal.
++   principal="other-dummy"; const wrongAfter=await rpc("other_principal_after_cancel","events/unsubscribe",stop,caps);
++   summary.other_after_cancel_denied=Boolean(wrongAfter.error);
++   principal=null; const missingAfter=await rpc("missing_principal_after_cancel","events/unsubscribe",stop,caps);
++   summary.missing_after_cancel_denied=Boolean(missingAfter.error);
++   principal="dummy-owner";const wrongArgs=await rpc("changed_filter_after_cancel","events/unsubscribe",{...stop,arguments:{job_id:"wrong-dummy"}},caps);
++   summary.changed_filter_denied=Boolean(wrongArgs.error);
++   const wrongUrl=await rpc("changed_url_after_cancel","events/unsubscribe",{...stop,delivery:{mode:"webhook",url:"https://different.invalid/events"}},caps);
++   summary.changed_url_denied=Boolean(wrongUrl.error);
++   const again=await rpc("resubscribe_same_fixed_tuple","events/subscribe",subscribe,caps);
++   summary.resubscribe_active=Boolean(good(again)&&await store.get(again.result.id));
++   const endAgain=await rpc("unsubscribe_new_active","events/unsubscribe",stop,caps);
++   summary.new_active_removed_by_sdk=Boolean(good(endAgain)&&!(await store.get(again.result.id)));
++   const repeatAgain=await rpc("unsubscribe_new_active_repeat","events/unsubscribe",stop,caps);
++   summary.new_generation_repeat_ok=Boolean(good(repeatAgain));
++   summary.final_count=await count();
++   summary.idempotent_fixture_replies=idempotentReplies;
+  }
+  summary.all_challenges_signature_and_echo=callbacks.length>0&&callbacks.every(x=>x.request_type==="verification"&&x.challenge_nonempty&&x.sdk_verified_signature&&x.response_status===200&&x.challenge_echo_exact&&x.header_names.every(y=>y.present));
+ }catch(e){summary.exception=e.name+":"+e.message;}

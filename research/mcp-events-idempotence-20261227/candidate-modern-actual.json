@@ -1,0 +1,1008 @@
+{
+  "status": "LOCAL_SYNTHETIC_MODERN_WIRE_OBSERVATIONS",
+  "summary": {
+    "docs_capability_list_ok": true,
+    "extension_list_ok": true,
+    "list_names": [
+      "job.completed"
+    ],
+    "unauthorized_denied": true,
+    "no_subscription_after_unauthorized": true,
+    "no_callback_after_unauthorized": true,
+    "wrong_filter_denied": true,
+    "no_subscription_after_wrong_filter": true,
+    "no_callback_after_wrong_filter": true,
+    "docs_capability_subscribe_ok": true,
+    "valid_subscribe_ok": true,
+    "first_active": {
+      "id": "sub_4N4fl_Rierd2RtdgpDOy4K",
+      "refreshBefore": "2026-12-27T08:10:07.930Z",
+      "cursor": null,
+      "truncated": false,
+      "resultType": "complete",
+      "_meta": {
+        "io.modelcontextprotocol/serverInfo": {
+          "name": "north-star-openai-modern-wire-synthetic",
+          "version": "0.0.1"
+        }
+      }
+    },
+    "active_record": {
+      "principal_matches": true,
+      "args_match": true,
+      "finite_expiry": true,
+      "expiresAt": 1798359007930
+    },
+    "first_count": 1,
+    "cursor_null": true,
+    "truncated_false": true,
+    "first_finite_ttl_in_range": true,
+    "refresh_ok": true,
+    "refresh_same_id": true,
+    "refreshed_count": 1,
+    "refresh_extends": true,
+    "refresh_finite_ttl_in_range": true,
+    "other_principal_unsubscribe_denied": true,
+    "owner_subscription_retained": true,
+    "owner_unsubscribe_ok": true,
+    "removed": true,
+    "final_count": 0,
+    "repeat_unsubscribe_ok": true,
+    "repeat_unsubscribe_error": null,
+    "other_after_cancel_denied": true,
+    "missing_after_cancel_denied": true,
+    "changed_filter_denied": true,
+    "changed_url_denied": true,
+    "resubscribe_active": true,
+    "new_active_removed_by_sdk": true,
+    "new_generation_repeat_ok": true,
+    "idempotent_fixture_replies": 2,
+    "all_challenges_signature_and_echo": true
+  },
+  "trace": [
+    {
+      "label": "list_doc_capability",
+      "principal": "dummy-owner",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "events/list",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/list"
+      },
+      "status": 200,
+      "response": {
+        "result": {
+          "events": [
+            {
+              "name": "job.completed",
+              "description": "Fixed dummy event only",
+              "delivery": [
+                "webhook"
+              ],
+              "inputSchema": {
+                "type": "object",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "job_id": {
+                    "type": "string",
+                    "const": "dummy-f10"
+                  }
+                },
+                "required": [
+                  "job_id"
+                ],
+                "additionalProperties": false
+              },
+              "payloadSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "job_id": {
+                    "type": "string",
+                    "const": "dummy-f10"
+                  }
+                },
+                "required": [
+                  "job_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ],
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "north-star-openai-modern-wire-synthetic",
+              "version": "0.0.1"
+            }
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 1
+      },
+      "raw_response_sha256": "9c0294f7eb7eacd02a5e2e2549a813c5c041241becbfaf8ba44ebe821dbc37d9"
+    },
+    {
+      "label": "list_extension_capability",
+      "principal": "dummy-owner",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "events/list",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "extensions": {
+                "io.modelcontextprotocol/events": {}
+              }
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/list"
+      },
+      "status": 200,
+      "response": {
+        "result": {
+          "events": [
+            {
+              "name": "job.completed",
+              "description": "Fixed dummy event only",
+              "delivery": [
+                "webhook"
+              ],
+              "inputSchema": {
+                "type": "object",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "job_id": {
+                    "type": "string",
+                    "const": "dummy-f10"
+                  }
+                },
+                "required": [
+                  "job_id"
+                ],
+                "additionalProperties": false
+              },
+              "payloadSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "job_id": {
+                    "type": "string",
+                    "const": "dummy-f10"
+                  }
+                },
+                "required": [
+                  "job_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ],
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "north-star-openai-modern-wire-synthetic",
+              "version": "0.0.1"
+            }
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "raw_response_sha256": "301ccd27e8d67788186c02411e0632a07da0fc36f172404972f069393e248b35"
+    },
+    {
+      "label": "subscribe_unauthorized",
+      "principal": "synthetic-unauthorized",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "events/subscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "dummy-f10"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events",
+            "secret": "<fixed-dummy-secret-redacted>"
+          },
+          "cursor": null,
+          "ttlMs": 60000,
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "extensions": {
+                "io.modelcontextprotocol/events": {}
+              }
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/subscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "error": {
+          "code": -32024,
+          "message": "Webhook subscriptions need an authenticated principal"
+        }
+      },
+      "raw_response_sha256": "cfec0a4ec9dd66f3f33c3241b24dc3e4bc92a9886e5bde285944b224d0f4bb54"
+    },
+    {
+      "label": "subscribe_wrong_filter",
+      "principal": "dummy-owner",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "events/subscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "wrong-dummy"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events",
+            "secret": "<fixed-dummy-secret-redacted>"
+          },
+          "cursor": null,
+          "ttlMs": 60000,
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "extensions": {
+                "io.modelcontextprotocol/events": {}
+              }
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/subscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "error": {
+          "code": -32602,
+          "message": "Invalid arguments for event job.completed: job_id: Invalid input: expected \"dummy-f10\""
+        }
+      },
+      "raw_response_sha256": "396c46122b9560268ea6f4584f7e0de4861fa77e75130d77740cab091ad4a993"
+    },
+    {
+      "label": "subscribe_doc_capability",
+      "principal": "dummy-owner",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "events/subscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "dummy-f10"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events",
+            "secret": "<fixed-dummy-secret-redacted>"
+          },
+          "cursor": null,
+          "ttlMs": 60000,
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/subscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "result": {
+          "id": "sub_4N4fl_Rierd2RtdgpDOy4K",
+          "refreshBefore": "2026-12-27T08:10:07.930Z",
+          "cursor": null,
+          "truncated": false,
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "north-star-openai-modern-wire-synthetic",
+              "version": "0.0.1"
+            }
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 5
+      },
+      "raw_response_sha256": "2d5dd6b5215c1cf3196d082c9cd7df499f740af76456a68ef962bed6b4484cc9"
+    },
+    {
+      "label": "refresh_same_identity",
+      "principal": "dummy-owner",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "events/subscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "dummy-f10"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events",
+            "secret": "<fixed-dummy-secret-redacted>"
+          },
+          "cursor": null,
+          "ttlMs": 90000,
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/subscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "result": {
+          "id": "sub_4N4fl_Rierd2RtdgpDOy4K",
+          "refreshBefore": "2026-12-27T08:10:37.962Z",
+          "cursor": null,
+          "truncated": false,
+          "deliveryStatus": {
+            "active": true,
+            "lastDeliveryAt": null,
+            "lastError": null
+          },
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "north-star-openai-modern-wire-synthetic",
+              "version": "0.0.1"
+            }
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 6
+      },
+      "raw_response_sha256": "fb5b9057cc4378c8e9bbffa8867ae325635e88fa4af1b303da8a32d802352a9d"
+    },
+    {
+      "label": "unsubscribe_other_principal",
+      "principal": "other-dummy",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "method": "events/unsubscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "dummy-f10"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/unsubscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "error": {
+          "code": -32023,
+          "message": "Subscription not found",
+          "data": {
+            "kind": "subscription"
+          }
+        }
+      },
+      "raw_response_sha256": "a01a0e4315b4633283c54e45f4f9fed0660e9e6424909a027b8a29d066b11364"
+    },
+    {
+      "label": "unsubscribe_owner",
+      "principal": "dummy-owner",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 8,
+        "method": "events/unsubscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "dummy-f10"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/unsubscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "result": {
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "north-star-openai-modern-wire-synthetic",
+              "version": "0.0.1"
+            }
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 8
+      },
+      "raw_response_sha256": "933973b00478c92d4120d33edf6e14f6218a098db721d7f9a3fbe8bae05463dd"
+    },
+    {
+      "label": "unsubscribe_repeat",
+      "principal": "dummy-owner",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 9,
+        "method": "events/unsubscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "dummy-f10"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/unsubscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 9,
+        "result": {
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "north-star-openai-modern-wire-synthetic",
+              "version": "0.0.1"
+            }
+          }
+        }
+      },
+      "raw_response_sha256": "1ac8795ed184f1df313b4f7b4714283aa0b6596c2e9a106af365ab110e83bea3"
+    },
+    {
+      "label": "other_principal_after_cancel",
+      "principal": "other-dummy",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 10,
+        "method": "events/unsubscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "dummy-f10"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/unsubscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 10,
+        "error": {
+          "code": -32023,
+          "message": "Subscription not found",
+          "data": {
+            "kind": "subscription"
+          }
+        }
+      },
+      "raw_response_sha256": "d6d7f46839d08dbedd9f0fa37a3d67540c2512d368f0396703ead066b5ac4874"
+    },
+    {
+      "label": "missing_principal_after_cancel",
+      "principal": "synthetic-unauthorized",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 11,
+        "method": "events/unsubscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "dummy-f10"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/unsubscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 11,
+        "error": {
+          "code": -32024,
+          "message": "Webhook subscriptions need an authenticated principal"
+        }
+      },
+      "raw_response_sha256": "34f7c6fde768260005a9da6adb1adb068afa322f5048b4bb151a939a853461ae"
+    },
+    {
+      "label": "changed_filter_after_cancel",
+      "principal": "dummy-owner",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 12,
+        "method": "events/unsubscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "wrong-dummy"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/unsubscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 12,
+        "error": {
+          "code": -32602,
+          "message": "Invalid arguments for event job.completed: job_id: Invalid input: expected \"dummy-f10\""
+        }
+      },
+      "raw_response_sha256": "0ab651e7558e6bac771675fd5513b10b62b78ae081f572147f0239fbaaee8d0b"
+    },
+    {
+      "label": "changed_url_after_cancel",
+      "principal": "dummy-owner",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 13,
+        "method": "events/unsubscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "dummy-f10"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://different.invalid/events"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/unsubscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 13,
+        "error": {
+          "code": -32023,
+          "message": "Subscription not found",
+          "data": {
+            "kind": "subscription"
+          }
+        }
+      },
+      "raw_response_sha256": "00d1d69048c7c66255ee0bec01dce4352786240039ba77e3f593624b998e1ae0"
+    },
+    {
+      "label": "resubscribe_same_fixed_tuple",
+      "principal": "dummy-owner",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 14,
+        "method": "events/subscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "dummy-f10"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events",
+            "secret": "<fixed-dummy-secret-redacted>"
+          },
+          "cursor": null,
+          "ttlMs": 60000,
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/subscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "result": {
+          "id": "sub_4N4fl_Rierd2RtdgpDOy4K",
+          "refreshBefore": "2026-12-27T08:10:08.055Z",
+          "cursor": null,
+          "truncated": false,
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "north-star-openai-modern-wire-synthetic",
+              "version": "0.0.1"
+            }
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 14
+      },
+      "raw_response_sha256": "4c8a90ada33496e5bf3d3896367a7b92b903cdf587f856fabc87ef7b1450a335"
+    },
+    {
+      "label": "unsubscribe_new_active",
+      "principal": "dummy-owner",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 15,
+        "method": "events/unsubscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "dummy-f10"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/unsubscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "result": {
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "north-star-openai-modern-wire-synthetic",
+              "version": "0.0.1"
+            }
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 15
+      },
+      "raw_response_sha256": "709f74ba8601eb300c728d39094b71d4f8a91884da5b77000f261971379f9da0"
+    },
+    {
+      "label": "unsubscribe_new_active_repeat",
+      "principal": "dummy-owner",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 16,
+        "method": "events/unsubscribe",
+        "params": {
+          "name": "job.completed",
+          "arguments": {
+            "job_id": "dummy-f10"
+          },
+          "delivery": {
+            "mode": "webhook",
+            "url": "https://callback.invalid/events"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "synthetic-openai-shape-probe",
+              "version": "0.0.1"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "events": {}
+            }
+          }
+        }
+      },
+      "headers": {
+        "content-type": "application/json",
+        "accept": "application/json, text/event-stream",
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "events/unsubscribe",
+        "mcp-name": "job.completed"
+      },
+      "status": 200,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 16,
+        "result": {
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "north-star-openai-modern-wire-synthetic",
+              "version": "0.0.1"
+            }
+          }
+        }
+      },
+      "raw_response_sha256": "7a1d7714cf5b498594f2989d1c55f7b640c19a8f35b9865fb4ec6d0cc01a3301"
+    }
+  ],
+  "callbacks": [
+    {
+      "request_type": "verification",
+      "challenge_nonempty": true,
+      "body_sha256": "2c7652785048287fe72d909a50809a1bdca9b157afd7afcf9c22eae763b0aebf",
+      "header_names": [
+        {
+          "name": "webhook-id",
+          "present": true
+        },
+        {
+          "name": "webhook-timestamp",
+          "present": true
+        },
+        {
+          "name": "webhook-signature",
+          "present": true
+        },
+        {
+          "name": "x-mcp-subscription-id",
+          "present": true
+        }
+      ],
+      "sdk_verified_signature": true,
+      "response_status": 200,
+      "challenge_echo_exact": true
+    },
+    {
+      "request_type": "verification",
+      "challenge_nonempty": true,
+      "body_sha256": "8e12ba30c254f72db361047211cbd1899c908919517927a8d3831a450ba52f20",
+      "header_names": [
+        {
+          "name": "webhook-id",
+          "present": true
+        },
+        {
+          "name": "webhook-timestamp",
+          "present": true
+        },
+        {
+          "name": "webhook-signature",
+          "present": true
+        },
+        {
+          "name": "x-mcp-subscription-id",
+          "present": true
+        }
+      ],
+      "sdk_verified_signature": true,
+      "response_status": 200,
+      "challenge_echo_exact": true
+    }
+  ],
+  "blocked_network_attempts": 0,
+  "callback_attempts": 2,
+  "unexpected_callback_attempts": 0,
+  "reported_sdk_errors": [],
+  "persisted_subscription_state": false,
+  "chatgpt_tested": false
+}

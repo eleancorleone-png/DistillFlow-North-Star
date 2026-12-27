@@ -1,0 +1,53 @@
+{
+  "actual_candidate_summary": {
+    "active_records_final": 0,
+    "active_recreated_then_sdk_removed": true,
+    "baseline_repeat_error": -32023,
+    "candidate_repeat_error": null,
+    "candidate_repeat_replies": 2,
+    "changed_filter_and_url_denied": true,
+    "in_process_challenges": 2,
+    "network_attempts": 0,
+    "old_sdk_success_result_shape_exact": true,
+    "other_principal_denied": true,
+    "real_platform_subscription": false,
+    "real_wakeup": false,
+    "real_webhook": false,
+    "status": "PASS_SCOPED_ACTUAL_SDK_SYNTHETIC_UNSUBSCRIBE_IDEMPOTENCE"
+  },
+  "actual_old_baseline_reproduced": true,
+  "artifact_sha256": {
+    "README.md": "156620395f4d1eb6766eb99a67bba251aab7c00061f5c3539fb874c7b4c0bea5",
+    "baseline-modern-reproduced.json": "c504cb1b36a3a70380a9c93cd332bccd6327d813eeafce48bae36e2a2ed5cd08",
+    "candidate-modern-actual.json": "e46daef6664789c56ad4ce65cb8ca0119de1f0a0777750c8cef4dce6f1378e84",
+    "candidate/modern-wire.mjs": "775eb2b50c55a5b20c5c7afd4d7a870ab981555d434daac0318385bb473d794d",
+    "install.log": "f44d313401fd5601e4016ee15e3369c1e3fd5192ca2909452f8a1f635a28f8ce",
+    "installed-version-check.json": "a6f65ac5ff00017929bb867adef33ac5a5d08f8c19e4dd5d5952a4ce6c009426",
+    "modern-wire-idempotence.patch": "c646b30e108db7ec0b167e81bf5323cd0985bc09de701f4509f8f23e69bfb079",
+    "test-actual.log": "f1a18d717abac429e2f263596a7e5d16ecf706f66088935790f54d1230409da6",
+    "verify_actual.mjs": "80983fdbf14908c847da8681576647a362bf0ad19dfaf8e6866504c117b22165"
+  },
+  "fixed_old_wire_archive_commit": "6a41a9e6dddf850353fa0f070816c16d18690351",
+  "fixed_old_wire_receipt_sha256": "cbde198762eafff6ba0508179ef844f6b31e5a22ad81e3238738460e7ad1e2ca",
+  "fixed_old_wire_source_sha256": "1ba8efcd3ddc249d684d837e457ac8f4db5b966a5c86b93966e0941b01502d80",
+  "fixed_sdk_lock_archive_commit": "076b7c351445adf3c810b782afd3b135c1543044",
+  "install_scripts_run": false,
+  "installed_official_sdk_client_version": "2.6.0",
+  "installed_official_sdk_server_version": "2.6.0",
+  "installed_sdk_events_bundle_sha256": "40e0b56382b4933f0b471630bfb75eea12e77d2c79cc3121d699a1c64ff934df",
+  "known_limitations": [
+    "Fixed sequential synthetic fixture, not general server implementation or concurrent authorization boundary",
+    "In-memory cancellation evidence only; no cross-process durable tombstone or actual secret lifecycle",
+    "Application event delivery ID mismatch not tested here; real callback safe transport not established",
+    "Native authenticated subscribe, provider callback, actual targeted turn and cancellation remain HOLD"
+  ],
+  "lock_sha256": "514397880f5ac7f18c98b04fbfeb6918b18d61b86a39afa469d388dfbc61e1b0",
+  "new_dot_turn": false,
+  "new_fees": false,
+  "official_registry_dependency_count": 15,
+  "original_machine_access": false,
+  "real_callback": false,
+  "real_oauth": false,
+  "real_subscription": false,
+  "status": "PASS_SCOPED_ACTUAL_SDK_SYNTHETIC_UNSUBSCRIBE_IDEMPOTENCE"
+}

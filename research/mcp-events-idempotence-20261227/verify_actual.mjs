@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const old=JSON.parse(fs.readFileSync('baseline-modern-reproduced.json','utf8')), cur=JSON.parse(fs.readFileSync('candidate-modern-actual.json','utf8'));
+const x=old.summary,s=cur.summary;
+assert.equal(x.repeat_unsubscribe_ok,false);
+assert.equal(x.repeat_unsubscribe_error,-32023);
+assert.equal(x.other_principal_unsubscribe_denied,true);
+assert.equal(x.final_count,0);
+for(const k of ['docs_capability_list_ok','extension_list_ok','unauthorized_denied','no_subscription_after_unauthorized','no_callback_after_unauthorized','wrong_filter_denied','no_subscription_after_wrong_filter','no_callback_after_wrong_filter','docs_capability_subscribe_ok','valid_subscribe_ok','cursor_null','truncated_false','first_finite_ttl_in_range','refresh_ok','refresh_same_id','refresh_extends','refresh_finite_ttl_in_range','other_principal_unsubscribe_denied','owner_subscription_retained','owner_unsubscribe_ok','removed','repeat_unsubscribe_ok','other_after_cancel_denied','missing_after_cancel_denied','changed_filter_denied','changed_url_denied','resubscribe_active','new_active_removed_by_sdk','new_generation_repeat_ok','all_challenges_signature_and_echo'])assert.equal(s[k],true,k);
+assert.equal(s.final_count,0);assert.equal(s.first_count,1);assert.equal(s.refreshed_count,1);assert.equal(s.repeat_unsubscribe_error,null);assert.equal(s.idempotent_fixture_replies,2);
+assert.equal(cur.blocked_network_attempts,0);assert.equal(cur.callback_attempts,2);assert.equal(cur.unexpected_callback_attempts,0);assert.equal(cur.chatgpt_tested,false);assert.equal(cur.persisted_subscription_state,false);
+const result=label=>cur.trace.find(x=>x.label===label).response.result;
+assert.deepEqual(result('unsubscribe_owner'),result('unsubscribe_repeat'));
+assert.deepEqual(result('unsubscribe_new_active'),result('unsubscribe_new_active_repeat'));
+for(const n of ['unsubscribe_other_principal','other_principal_after_cancel','missing_principal_after_cancel','changed_filter_after_cancel','changed_url_after_cancel'])assert(cur.trace.find(x=>x.label===n).response.error);
+console.log(JSON.stringify({status:'PASS_SCOPED_ACTUAL_SDK_SYNTHETIC_UNSUBSCRIBE_IDEMPOTENCE',baseline_repeat_error:x.repeat_unsubscribe_error,candidate_repeat_error:s.repeat_unsubscribe_error,candidate_repeat_replies:s.idempotent_fixture_replies,other_principal_denied:true,changed_filter_and_url_denied:true,active_recreated_then_sdk_removed:true,old_sdk_success_result_shape_exact:true,in_process_challenges:cur.callback_attempts,network_attempts:cur.blocked_network_attempts,active_records_final:s.final_count,real_platform_subscription:false,real_webhook:false,real_wakeup:false}));
