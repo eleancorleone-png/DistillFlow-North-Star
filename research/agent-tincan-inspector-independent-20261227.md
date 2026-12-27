@@ -1,0 +1,19 @@
+# Agent Tincan — official MCP Inspector independent comparison (2026-12-27)
+
+**HOLD: HTTP 503 before OAuth.** This is a different client/network control, not a repeated native Dot call. It narrows the problem but does not identify the component that emitted the 503.
+
+## Actual execution
+- Owner approved one independent synthetic OAuth comparison (18:47 UTC+8). Existing owner connector, existing two enrolled transport nodes, original v0.37.0 binary retained. No tailnet permission change, account re-login, installation on original host, or fee.
+- Official MCP Inspector 2.21.0 was installed in isolated cloud workspace; Node 24.24.0, npm 11.21.3, 121 packages, install scripts disabled. Fixed lockfile SHA-256: c8227c29d9650e65f0ada946e9a4dd3172e22c70fb23cb14dcb6a148e9e40274. [Official release](https://github.com/modelcontextprotocol/inspector/releases/tag/2.21.0).
+- Original ordinary WSL host: verified exact v0.37.0 binary SHA-256 b151551220e8f781c1b9543f8d684d2f787c39d42909a9f8fbf4967d678a27e5, existing relay state, no previous relay process. One bounded 600-second startup, gateway reported serving, admin socket available, original synthetic owner agent still present. Created one independent synthetic diagnostic identity; no input of private data.
+- Cloud official Inspector CLI, one invocation with Streamable HTTP, automatic protocol-era negotiation, request to list_agents, timeout and isolated memory-only credential storage, no token persistence or auto-opening browser. Actual output and exit code 1:
+```json
+{"error":{"code":"error","message":"Version negotiation failed: the server answered the probe with HTTP 503","status":503}}
+```
+- The command exited before OAuth and tool execution. No login, token exchange, successful initialize, or roster response. No raw credential copied or entered. Relay log aggregate observed serving=2, TLS handshake=1 and i/o timeout=1, literal 503=0, initialize=0 and OAuth=0. These are log-string counts only, not a correlated request trace; the source of 503 is UNKNOWN.
+- Removed only the new diagnostic identity through its admin socket, verified original synthetic owner identity remained, stopped exact tested relay with SIGTERM. Exit 0 and independent process listing found no matching relay. No original plugin or enrollment revoked; no public listener left running by this experiment.
+
+## Interpretation and next decision
+Earlier: two native attempts returned UNAVAILABLE / Connection failed; public OAuth metadata returned HTTP 200 and valid TLS. [Prior evidence](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/7a890ce5d335e46fe5c0e859869a86d820dc6620/research/agent-tincan-existing-connector-network-diagnosis-20261227.md). Now an independent official client has an actual pre-OAuth failure. This makes a native-Dot-only login defect insufficient to explain all observations; does not prove Funnel, upstream origin, cloud egress, protocol-version compatibility, or any single cause. No repeat of metadata or native login needed.
+
+Reuse candidate: [OpenAI Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels), [fixed client docs v0.0.23](https://github.com/openai/tunnel-client/blob/v0.0.23/docs/connectors.md). Prior North Star fixed tunnel trials demonstrated native tool calls for an isolated different service, not Tincan OAuth. Tincan v0.37.0 supports an external TLS/listener deployment, but its authorization server must remain reachable at the advertised HTTPS issuer and its protected-resource metadata must align. The tunnel is not a general authorization-server proxy, cannot borrow prior OAuth tokens, and does not establish this combination's support. New target authorization or public endpoint changes require separate Owner approval. Prefer official compatibility/support clarification over an invented gateway or repeated deployments. Hookdeck and DF-FR unchanged. Real Harness capability through native Dot remains unverified.
