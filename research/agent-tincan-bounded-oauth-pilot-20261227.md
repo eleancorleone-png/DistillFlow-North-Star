@@ -1,0 +1,13 @@
+# Tincan original gateway bounded OAuth pilot — 2026-12-27
+
+**Funnel startup PASS_SCOPED; native connector OAuth and tool invocation HOLD.**
+
+Following the [same-node status evidence](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/b27da881926dfcb6ae95978df2c064dd72947c87/research/agent-tincan-existing-gateway-readonly-status-20261227.md), Owner approved one time-limited synthetic read-only OAuth test. On the exact original ordinary WSL host, confirmed prior two enrolled state files present, zero running pilot relay, exact official v0.37.0 executable digest b151551220e8f781c1b9543f8d684d2f787c39d42909a9f8fbf4967d678a27e5. No new node, broader ACL, external data, fee, system service or real DF-FR content.
+
+At 18:13:10 UTC+08 the unchanged upstream Tincan relay reported its ChatGPT gateway serving at the scoped HTTPS MCP endpoint. This proves the prior HTTPS/Funnel startup error no longer reproduced; it does not independently prove external TLS certificate issuance, HTTP request success, native OAuth completion, or a native Dot tool result. The log SHA-256 is f009a8b5213753ee11c8db22ef32f20b467ad5b2682ee3f3e4a8d0bdfab9bf98 (raw log remains on original host; endpoint omitted from public archive).
+
+The official local admin command initially listed no agents. One dedicated synthetic ChatGPT virtual agent was prepared using official connect command, one-time code stored locally mode 0600. The authenticated owner's Cloud ChatGPT UI reached Plugins > Browse directory and identified Add. Browser control repeatedly timed out before or during opening Add; remained collapsed, so no connector registration or native tool call was verified. Original-machine in-app plugin directory was later reached but not signed in; no credentials entered.
+
+At 18:20:43 approximately local time, official roster showed the isolated chatgpt agent offline/never seen; remove command succeeded and roster returned zero. Owner subsequently requested not to revoke, after the command had completed. The two enrolled Tailscale transport nodes were not removed and no network policy change was made. The bounded relay exited by the original limit; independent process count zero. No live gateway or native connector connection is claimed. No new code or identity created after revocation. The code itself and endpoint are not included in this archive.
+
+Retain the proven earlier Hookdeck native event path independently. Next, prepare the official connector creation UI before reopening the gateway; any new public listener/OAuth test requires the owner's explicit fresh bounded authorization. No need to repeat Tincan installation, Tailscale enrollment, status diagnostic or root-cause work.
