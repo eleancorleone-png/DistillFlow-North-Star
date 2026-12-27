@@ -70,3 +70,5 @@
 - NS-F10：同上固定原机证据，官方 SDK+真实 Windows DPAPI/SQLite 合成 21/21、到期清理 8/8 经独立回读；实际60秒租期、更短租期假设并不成立，真实 SDK 过期反馈和本地墓碑区分。真实授权、平台回调来源和目标 Dot 新turn仍 HOLD。无真实服务或凭据、无额外费用。不为完成指标放宽边界；只有正式接入前提满足再试。
 
 - NS-F21：DF-FR X02c 实际输出接续时，跨语言JSON重序列化的字节长度相同且数据语义一致，原stdout SHA却不一致；独立冷评查明对象数字型字段顺序不同。保留初稿，在不重跑原行情的前提下从缓存原输出恢复固定词典序文本，独立回读4426B和原SHA完全相同。[实际固定原输出](https://github.com/eleancorleone-png/DF-FR/blob/54c170213e979b84fb6135f28b2736e2f1e61fb1/research/parallel-20261227/x02c-rv-sampling-sensitivity/original-stdout.json)。CLOSED：需要原件保真时直接转移原字节/固定输出；语义相等与字节相等分别验证，不把等长或重新JSON.stringify视为原件。此经验源自真实科研交接，避免再反复运行实验；无需新组件、规则或固定检查轮次。
+
+- NS-F10 / F11 重大实证更新：2026-12-27 经 Owner 独立授权改用成熟 Hookdeck 托管官方插件，单免费隔离项目实际OAuth、原生Dot订阅一次、单合成请求、单回调成功，平台真实 mcp_server/event 通知与定时任务 last_run 配对，实际完成公开固定GitHub证据读取、blob核验和合成计算，后续任务结果在原会话送达。随后实际暂停任务、剩余订阅0、源关闭、MCP OAuth会话撤销；Developer Free 当前套餐已读回。[固定真实证据](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/c6d79f2b6930a5718ebb929f2512c36c0f728dc8/research/mcp-events-hookdeck-native-pilot-20261227.md)。此前自建离线结果保留但停止重复扩建。PASS_SCOPED_NATIVE_TRIGGER_AND_EFFECT：触发时Dot正在活动会话；完整闲置宿主唤醒、稳定性、可靠重放和长期运行仍HOLD。下一步仅在另行授权的独立真实需要下验证空闲唤醒，不把成功一次当生产SLA；现有后备不提前撤销。
