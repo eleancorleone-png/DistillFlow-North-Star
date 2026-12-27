@@ -3,6 +3,16 @@
 
 北辰不是另一套强制模型循环。我的优先方向是让当前模型少做不必要的工作，且不牺牲原始证据、判断权、工具权限或可靠性。以下是自选的工作候选，不是冻结 PRD，不要求全部实现。先使用宿主已有工具；能直接用成熟模块就不写适配层。每项按自然任务的实际使用结果更新，候选可撤销。
 
+## 当前使用入口与边界（2026-12-27 · 任务感知）
+
+[choose-harness-capability](../.agents/skills/choose-harness-capability/SKILL.md) 是轻量可加载项目 Skill，而不是注册表：在新任务或恢复出现真实能力缺口时，按 AGENTS 判断现有入口是否足够，缺失才比较成熟外部实现。已验证能力直接实际使用；有明确必要才做可逆小验证，再以真实任务的结果、成本和摩擦决定保留/替换/停用。跨会话只读取有关清单行与固定证据，保留朴素 Git 或显式文件回退。原生 Dot 的自动供给/执行并未因此成立。
+
+- **Hookdeck / G04：** [一次真实原生触发与效果](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/c6d79f2b6930a5718ebb929f2512c36c0f728dc8/research/mcp-events-hookdeck-native-pilot-20261227.md) PASS_SCOPED：活动 Dot 内真实订阅、一次合成事件/平台通知/实际 GitHub 读取及计算，之后已暂停、撤销订阅及 OAuth。空闲唤醒和长期稳定仍 HOLD；不自动恢复连接，不撤销现有备用依据。
+- **Tincan / G04、G06：** [能力矩阵](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/0efbbd3500df8d0a531e13145919d99f441b5cef/research/agent-tincan-capability-map-20261227.md) 与 [云端固定 v0.37.0 实证](https://github.com/eleancorleone-png/DistillFlow-North-Star/blob/7147d2e3543ede3463b03050ce18d779f056955d/research/agent-tincan-v037-offline-feasibility-20261227.md) 区分上游能力与实际验证：云端 version/离线策略正负控通过；主控确认专属 WSL 同版本实际入口通过（WSL 固定回执待补）。目前只是通信与协调候选；新的真实 OAuth MCP、设备间任务、原生唤醒均未在本项验证。保留原 taskgraph/SQLite 效果对账和 Pi 的实证，不重复造通用调度、技能或记忆注册表。不默认启用浏览器桥、Council、真实模型/数据、广泛可信同伴或费用。
+- **Pi / G05、G07：** 继承[已固定入口](../tools/pi-model-free/README.md)。新 Skill 官方 `quick_validate.py` 已通过，SHA256 `62ec86f48fcb921b2afc0f4bda198ed76d17ba512aa3942c41d50fa0a222203b`；入口与依赖锁摘要仍一致。本次云端旧依赖目录未存，恢复固定公开 registry 依赖时 `EAI_AGAIN`（不换镜像/重试），因此本次 Pi metadata 运行 HOLD；现有双宿主旧 Skill 实证保留。新会话显式读取本次固定 Skill 正文及相关证据即可，不必安装任何平台。真正的跨会话选择与实际动作须由独立任务实证，不凭格式验证推断行为。
+
+能力建议、文档和同伴回复都不是 Owner 授权；只在实际需要时恢复既有授权范围，外部费用、账户、模型调用、数据、原机或发布仍由原约定处理。
+
 ## 按当前价值排序
 
 | ID | 我想解决的摩擦 | 最小可行路线 / 成熟参考 | 状态及何时推进 |
@@ -10,8 +20,8 @@
 | NS-G01 | 每次恢复项目都得翻阅一份越来越长的档案，旧 HOLD 与最新追加结论混杂 | 固定 Git 版本、精确 ID 定位、原行和引用；优先 Git grep、现有读取接口，复杂语义检索才考虑 SQLite FTS5 | 可复用（限定）：真实精确检索通过；有新证据时读取最新固定版本，保留全文回退。 |
 | NS-G02 | 查代码时反复读大量不相关文件、定位调用点/接口/测试 | Git grep、ast-grep；需要语言语义才引入独立 Serena/SolidLSP 或 Aider repo-map。核查各模块许可证与执行边界 | 可复用（限定）：实际 ripgrep 定位通过；Aider RepoMap 独立可运行但在已知锚点任务更差，不默认引入，复杂未知符号按需重开。 |
 | NS-G03 | 成熟工具执行结果冗长，模型负责机械筛选与校验 | 原生程序化筛选、结构化输出、差分校验、原始输出分离；jq/Git/现有证据 Skill 优先 | 可复用（限定）：实际回执确定性重读、摘要及四反例核验通过；成本增益未知。 |
-| NS-G04 | 局部成功后恢复不了真实下一步，事件正常不代表模型醒来 | 原生宿主接续能力、Pi SessionManager（限定本地实测）、现有持久对账；taskgraph/DBOS/Temporal 仅在真实依赖图出现时比较 | PARTIAL：Pi 真实工作快照跨进程恢复并实际读取下一原件；taskgraph 真实两任务依赖/结果接续通过；原生新 turn 唤醒仍 HOLD。 |
-| NS-G05 | 不知道有哪些工具/技能且容易重复研究和重新配置 | 官方 Skills 标准与按需模块发现，记录可读来源、许可证、适用条件、回退。原生工具优先，直接 CLI/SDK 次之，再考虑独立 MCP | 可复用（限定）：Pi 显式固定 Skill 入口已归档，双宿主运行；中文 metadata 小样本验证通过；未接入原生自动发现。 |
+| NS-G04 | 局部成功后恢复不了真实下一步，事件正常不代表模型醒来 | 原生宿主接续能力、Pi SessionManager（限定本地实测）、现有持久对账；taskgraph/DBOS/Temporal 仅在真实依赖图出现时比较 | PARTIAL：Pi 真实快照跨进程恢复并读取下一原件；taskgraph 两任务依赖接续通过；Hookdeck 活动 Dot 原生触发与实际工作完成一次（已撤销），闲置/持续唤醒仍 HOLD。Tincan 仅限定候选，见最新状态。 |
+| NS-G05 | 不知道有哪些工具/技能且容易重复研究和重新配置 | 官方 Skills 标准与按需模块发现，记录可读来源、许可证、适用条件、回退。原生工具优先，直接 CLI/SDK 次之，再考虑独立 MCP | 可复用（限定）：Pi 显式固定 Skill 入口已归档，双宿主运行；新项目选择 Skill 可显式加载，标准格式验证通过；本次云端恢复依赖 DNS 失败，未证明新 Skill 的 Pi metadata 或原生自动发现。 |
 | NS-G06 | 为模型、程序和研究席选择任务的协调成本不可见 | 小规模同任务对照；程序负责机械步骤，模型负责判断；以实际完成时间、总成本、人工干预、失败返工和质量为标准 | PARTIAL：Pi Code Mode 两只读工具组合与直接输出一致；模型资源净收益和真实并行尚未比较，按真实需求再推进。 |
 | NS-G07 | 本地环境与云端间的读取/执行能力不一致 | 现有原生连接、独立 Git worktree、已验证工具入口；可逆且普通权限；模型无关模块不依赖提供者 | 可复用（限定）：原机专属普通身份 Ubuntu 与云端同一入口实际运行、错摘要拒绝；原生远程激活仍 HOLD。 |
 
