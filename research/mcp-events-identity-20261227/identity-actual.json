@@ -1,0 +1,20 @@
+{
+  "status": "PASS_SCOPED_SYNTHETIC_SDK_EVENT_ID_ADAPTER",
+  "observations": {
+    "old_sdk_signature_valid": true,
+    "old_sdk_event_id_mismatch": true,
+    "header_without_resign_rejected": true,
+    "corrected_signature_valid": true,
+    "corrected_id_matches": true,
+    "same_body_sha256": "d468af534ae2ca5bef95cc65bc335ec757a361131fb837653257d1b0135516f4",
+    "same_subscription_and_timestamp": true
+  },
+  "challenges": 1,
+  "delivered": 1,
+  "nonmatch_zero": true,
+  "cancelled_zero": true,
+  "network_attempts": 0,
+  "protected_store": "NOT_BOUND",
+  "native_callback": "NOT_RUN",
+  "native_wake": "NOT_RUN"
+}

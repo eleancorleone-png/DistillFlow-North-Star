@@ -1,0 +1,19 @@
+{
+  "status": "PASS_SCOPED_FIXED_SYNTHETIC_SDK_EVENT_ID_ADAPTER",
+  "source_sha256": "82454686bccfcc018be743318d0a3bf4d5b6c4dbf9afae3517b5ee0d4edaf9b9",
+  "result_sha256": "b1bce0b7000af5e47792dee48f64f5a822fe45eeb99d9a9d05ddfc288af23d37",
+  "old_valid_sdk_signature_but_id_mismatch": true,
+  "modified_header_without_resigning_rejected": true,
+  "fixed_id_matching_and_valid_sdk_verifier": true,
+  "body_subscription_and_timestamp_unchanged": true,
+  "matched_challenges": 1,
+  "synthetic_delivery": 1,
+  "nonmatch_and_cancel_zero": true,
+  "real_network_attempts": 0,
+  "independent_fixed_artifact_review": true,
+  "sender_actual_five_preconnect_rejections": "Agent observed in separate test, no fixed independent artifact located; NOT_COUNTED_AS_PASS",
+  "protected_store": "NOT_BOUND",
+  "native_callback": "NOT_RUN",
+  "native_wake": "NOT_RUN",
+  "scope": "isolated fixed dummy hook; no production authorization or general callback adapter qualification."
+}
